@@ -20,6 +20,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  */
 class TasksMaterial extends Model
 {
+    protected $table = 'tasks_material';
+
     public function task(): BelongsTo
     {
         return $this->belongsTo(Task::class);

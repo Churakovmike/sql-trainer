@@ -35,7 +35,7 @@ Route::get('/tasks', [TaskController::class, 'index']);
 Route::get('/tasks/{id}', [TaskController::class, 'show']);
 
 //действия пользователя с заданиями
-Route::post('/tasks/check-solution');
+Route::post('/tasks/{id}/check-solution', [TaskController::class, 'checkSolution']);
 
 //работа с профилем пользователя
 Route::post('/profile/settings');
