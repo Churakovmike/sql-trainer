@@ -1,0 +1,50 @@
+version: '3'
+
+services:
+  backend:
+    build:
+      context: ./server/docker/8.2
+      dockerfile: Dockerfile
+      args:
+        WWWGROUP: '${WWWGROUP}'
+    platform: linux/x86_64
+    extra_hosts:
+      - 'host.docker.internal:host-gateway'
+    ports:
+      - ${NGINX_PORT}:80
+    environment:
+      LARAVEL_SAIL: 1
+      WWWUSER: '${WWWUSER}'
+    volumes:
+      - ~/.ssh:/root/.ssh:ro
+      - ./backend:/var/www/html
+    networks:
+      - sail
+    depends_on:
+      - database
+
+  database:
+    image: mysql:5.7
+    platform: linux/x86_64
+    ports:
+      - ${DATABASE_PORT}:3306
+    environment:
+      MYSQL_DATABASE: ${DATABASE_NAME}
+      MYSQL_ROOT_PASSWORD: ${DATABASE_ROOT_PASSWORD}
+    volumes:
+      - sail-mysql:/var/lib/mysql
+    networks:
+      - sail
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-p${DATABASE_ROOT_PASSWORD}"]
+      retries: 3
+      timeout: 5s
+
+networks:
+  sail:
+    driver: bridge
+
+volumes:
+  sail-mysql:
+    driver: local
+

@@ -1,0 +1,43 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Models;
+
+use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
+
+/**
+ * @property int $id
+ * @property int $user_id
+ * @property int $complexity
+ * @property int $category_id
+ * @property string $description
+ * @property int $type
+ * @property boolean $vip
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ * @property UsersTask $usersTask
+ * @property TasksMaterial $tasksMaterial
+ * @property Category $category
+ */
+class Task extends Model
+{
+    public function usersTask(): HasMany
+    {
+        return $this->hasMany(UsersTask::class);
+    }
+
+    public function tasksMaterial(): HasOne
+    {
+        return $this->hasOne(TasksMaterial::class);
+    }
+
+    public function categories(): BelongsTo
+    {
+        return $this->belongsTo(Category::class);
+    }
+}
