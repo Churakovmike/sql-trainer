@@ -42,9 +42,9 @@ Route::group(['prefix' => '/panelofsuperpower/v73', 'middleware' => []], functio
 
     //пользователи
     Route::get('/users', [UserController::class, 'index']);
+    Route::any('/users/create', [UserController::class, 'store']);
     Route::get('/users/{id}', [UserController::class, 'show']);
     Route::post('/users/{id}', [UserController::class, 'update']);
-    Route::post('/users/{id}/delete', [UserController::class, 'delete']);
 });
 
 //нужна реализация

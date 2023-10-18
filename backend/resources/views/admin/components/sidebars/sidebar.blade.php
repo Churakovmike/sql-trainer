@@ -7,12 +7,24 @@
             <li>
                 <a href="#submenu1" data-bs-toggle="collapse" class="nav-link px-0 align-middle">
                     <i class="fs-4 bi-speedometer2"></i> <span class="ms-1 d-none d-sm-inline text-white">Категории</span> </a>
-                <ul class="collapse show nav flex-column ms-1" id="submenu1" data-bs-parent="#menu">
+                <ul class="collapse {{-- show --}} nav flex-column ms-1" id="submenu1" data-bs-parent="#menu">
                     <li class="w-100">
-                        <a href="/panelofsuperpower/v73/categories" class="nav-link px-0"> <span class="d-none d-sm-inline text-white">Список категорий</span></a>
+                        <a href="{{ \App\Shared\Urls\UrlGenerator::generateAdminUrl('categories') }}" class="nav-link px-0"> <span class="d-none d-sm-inline text-white"> - Список категорий</span></a>
                     </li>
                     <li class="w-100">
-                        <a href="/panelofsuperpower/v73/categories/create" class="nav-link px-0"> <span class="d-none d-sm-inline text-white">Добавить категорию</span></a>
+                        <a href="{{ \App\Shared\Urls\UrlGenerator::generateAdminUrl('categories/create') }}" class="nav-link px-0"> <span class="d-none d-sm-inline text-white"> - Добавить категорию</span></a>
+                    </li>
+                </ul>
+            </li>
+            <li>
+                <a href="#submenu3" data-bs-toggle="collapse" class="nav-link px-0 align-middle">
+                    <i class="fs-4 bi-grid"></i> <span class="ms-1 d-none d-sm-inline text-white">Пользователи</span> </a>
+                <ul class="collapse nav flex-column ms-1" id="submenu3" data-bs-parent="#menu">
+                    <li class="w-100">
+                        <a href="{{ \App\Shared\Urls\UrlGenerator::generateAdminUrl('users') }}" class="nav-link px-0"> <span class="d-none d-sm-inline text-white"> - Список пользователей</span></a>
+                    </li>
+                    <li>
+                        <a href="{{ \App\Shared\Urls\UrlGenerator::generateAdminUrl('users/create') }}" class="nav-link px-0"> <span class="d-none d-sm-inline text-white"> - Добавить пользователя</span></a>
                     </li>
                 </ul>
             </li>

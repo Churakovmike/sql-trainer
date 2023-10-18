@@ -6,7 +6,6 @@ namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -16,10 +15,13 @@ use Carbon\Carbon;
 /**
  * @property int $id
  * @property string $name
+ * @property string $email
  * @property Carbon|null $email_verified_at
- * @property bool $vip
+ * @property string $password
+ * @property string $remember_token
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
+ * @property bool $vip
  */
 class User extends Authenticatable
 {
