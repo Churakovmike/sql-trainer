@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\TaskController;
 use Illuminate\Support\Facades\Route;
 
@@ -24,6 +26,16 @@ Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name
 
 
 Route::middleware(['auth', 'throttle:100,1'])->group(function () {
+});
+
+//роуты админки
+Route::group(['prefix' => '/panelofsuperpower/v73', 'middleware' => ['auth', 'admin']], function () {
+    Route::get('/', [DashboardController::class, 'index']);
+
+    Route::get('/users', [UserController::class, 'index']);
+    Route::get('/users/{id}', [UserController::class, 'show']);
+    Route::post('/users/{id}', [UserController::class, 'update']);
+    Route::post('/users/{id}/delete', [UserController::class, 'delete']);
 });
 
 //нужна реализация
