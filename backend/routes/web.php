@@ -29,7 +29,8 @@ Route::middleware(['auth', 'throttle:100,1'])->group(function () {
 });
 
 //роуты админки
-Route::group(['prefix' => '/panelofsuperpower/v73', 'middleware' => ['auth', 'admin']], function () {
+//Route::group(['prefix' => '/panelofsuperpower/v73', 'middleware' => ['auth', 'admin']], function () {
+Route::group(['prefix' => '/panelofsuperpower/v73', 'middleware' => []], function () {
     Route::get('/', [DashboardController::class, 'index']);
 
     Route::get('/users', [UserController::class, 'index']);
