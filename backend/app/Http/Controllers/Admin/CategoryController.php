@@ -2,10 +2,16 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Models\Category;
 use App\Services\Admin\CategoryService;
+use App\Shared\Session\SessionKeys;
+use App\Shared\Urls\UrlGenerator;
 use Illuminate\Contracts\Support\Renderable;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Session;
 
-class CategoryController extends AdminController
+final readonly class CategoryController extends AdminController
 {
     public function __construct(private CategoryService $categoryService)
     {
@@ -18,13 +24,59 @@ class CategoryController extends AdminController
         ]);
     }
 
-    public function show(int $id): Renderable
+    public function show(int $id): Renderable|RedirectResponse
     {
-        return view('admin.categories.show');
+        $category = $this->categoryService->getById($id);
+        if (is_null($category)) {
+            Session::put(SessionKeys::ERROR_MESSAGE->value, "Категория с id: $id не найдена");
+
+            return redirect()->back();
+        }
+
+        return view('admin.categories.show', [
+            'category' => $category,
+        ]);
     }
 
-    public function update(int $id): Renderable
+    public function update(int $id, Request $request): Renderable|RedirectResponse
     {
-        return view('admin.categories.show');
+        $category = $this->categoryService->getById($id);
+        if (is_null($category)) {
+            Session::put(SessionKeys::ERROR_MESSAGE->value, "Категория с id: $id не найдена");
+
+            return redirect()->back();
+        }
+
+        $validated = $request->validate(['categoryName' => ['required', 'string', 'max:30']]);
+
+        $category->name = $validated['categoryName'] ?? $category->name;
+        $category->save();
+
+        Session::put(SessionKeys::SUCCESS_MESSAGE->value, 'Категория успешно обновлена');
+
+        return view('admin.categories.show', [
+            'category' => $category,
+        ]);
+    }
+
+    public function store(Request $request): Renderable|RedirectResponse
+    {
+        $category = null;
+
+        if ($request->isMethod('post')) {
+            $validated = $request->validate(['categoryName' => ['required', 'string', 'max:30']]);
+
+            $category = new Category();
+            $category->name = $validated['categoryName'];
+            $category->save();
+
+            Session::put(SessionKeys::SUCCESS_MESSAGE->value, "Категория '$category->name' успешно создана");
+
+            return redirect()->to(UrlGenerator::generateAdminUrl("categories/$category->id"));
+        }
+
+        return view('admin.categories.show', [
+            'category' => $category,
+        ]);
     }
 }

@@ -1,6 +1,6 @@
 @php
-    $errorMessage = \Illuminate\Support\Facades\Session::pull(\App\Shared\Session\SessionKeys::ERROR_MESSAGE->value) ?? 'test';
-    $successMessage = \Illuminate\Support\Facades\Session::pull(\App\Shared\Session\SessionKeys::SUCCESS_MESSAGE->value) ?? 'test';
+    $errorMessage = \Illuminate\Support\Facades\Session::pull(\App\Shared\Session\SessionKeys::ERROR_MESSAGE->value);
+    $successMessage = \Illuminate\Support\Facades\Session::pull(\App\Shared\Session\SessionKeys::SUCCESS_MESSAGE->value);
 @endphp
 <div class="row">
     @if ($errorMessage)

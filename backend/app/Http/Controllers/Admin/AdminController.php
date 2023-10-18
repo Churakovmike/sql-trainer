@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
-abstract class AdminController
+abstract readonly class AdminController
 {
 
 }

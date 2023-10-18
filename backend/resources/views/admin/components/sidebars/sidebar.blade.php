@@ -11,6 +11,9 @@
                     <li class="w-100">
                         <a href="/panelofsuperpower/v73/categories" class="nav-link px-0"> <span class="d-none d-sm-inline text-white">Список категорий</span></a>
                     </li>
+                    <li class="w-100">
+                        <a href="/panelofsuperpower/v73/categories/create" class="nav-link px-0"> <span class="d-none d-sm-inline text-white">Добавить категорию</span></a>
+                    </li>
                 </ul>
             </li>
             <li>

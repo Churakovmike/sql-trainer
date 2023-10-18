@@ -3,6 +3,7 @@
 namespace App\Services\Admin;
 
 use App\Models\Category;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Pagination\LengthAwarePaginator;
 
 final readonly class CategoryService
@@ -12,5 +13,12 @@ final readonly class CategoryService
         return Category::query()
             ->orderBy('id', 'desc')
             ->paginate();
+    }
+
+    public function getById(int $id): Category|Model|null
+    {
+        return Category::query()
+            ->where('id', $id)
+            ->first();
     }
 }

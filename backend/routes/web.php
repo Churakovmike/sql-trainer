@@ -36,6 +36,7 @@ Route::group(['prefix' => '/panelofsuperpower/v73', 'middleware' => []], functio
 
     //категории
     Route::get('/categories', [CategoryController::class, 'index']);
+    Route::any('/categories/create', [CategoryController::class, 'store']);
     Route::get('/categories/{id}', [CategoryController::class, 'show']);
     Route::post('/categories/{id}', [CategoryController::class, 'update']);
 
