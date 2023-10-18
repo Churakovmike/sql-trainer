@@ -9,7 +9,7 @@ $url = $category
 @extends('admin.layout')
 
 @section('content')
-    <div class="row">
+    <div class="row p-5 gap-3">
         <h3>Категории / @if($category) {{ $category->name }} @endif</h3>
 
         <form method="POST" action="{{ $url }}">
