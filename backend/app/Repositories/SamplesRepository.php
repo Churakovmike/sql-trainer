@@ -4,7 +4,7 @@ namespace App\Repositories;
 
 class SamplesRepository
 {
-    public function execute(string $schemaName, string $statement): array
+    public function get(string $schemaName, string $statement): array
     {
         $result = $this->db($schemaName)->prepare($statement)->execute();
 
