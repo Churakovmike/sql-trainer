@@ -3,14 +3,18 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Models\Task;
+use App\Models\TasksMaterial;
 use App\Services\Admin\CategoryService;
 use App\Services\Admin\TaskService;
+use App\Shared\Samples\SampleSchemas;
 use App\Shared\Session\SessionKeys;
 use App\Shared\Urls\UrlGenerator;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Session;
+use Illuminate\Validation\Rules\Enum;
 
 final readonly class TaskController extends AdminController
 {
@@ -56,15 +60,35 @@ final readonly class TaskController extends AdminController
             'description' => ['required', 'string', 'min: 10', 'max:2048'],
             'type' => ['required', 'string', 'min:0', 'max:3'],
             'vip' => ['required', 'integer', 'min:0', 'max:1'],
+            'content' => ['required', 'string', 'min:10', 'max:2048'],
+            'solution' => ['required', 'string', 'min:2', 'max:2048'],
+            'sample_schema_name' => ['required', new Enum(SampleSchemas::class)],
         ]);
 
-        $task->name = $validated['name'] ?? $task->name;
-        $task->complexity = $validated['complexity'] ?? $task->complexity;
-        $task->category_id = $validated['category_id'] ?? $task->category_id;
-        $task->description = $validated['description'] ?? $task->description;
-        $task->type = $validated['type'] ?? $task->type;
-        $task->vip = $validated['vip'] ?? $task->vip;
-        $task->save();
+        try {
+            DB::beginTransaction();
+            $task->name = $validated['name'] ?? $task->name;
+            $task->complexity = $validated['complexity'] ?? $task->complexity;
+            $task->category_id = $validated['category_id'] ?? $task->category_id;
+            $task->description = $validated['description'] ?? $task->description;
+            $task->type = $validated['type'] ?? $task->type;
+            $task->vip = $validated['vip'] ?? $task->vip;
+            $task->save();
+
+            if (!$task->tasksMaterial) {
+                $task->tasksMaterial = new TasksMaterial();
+                $task->tasksMaterial->task_id = $task->id;
+            }
+
+            $task->tasksMaterial->content = $validated['content'] ?? $task->tasksMaterial->content;
+            $task->tasksMaterial->solution = $validated['solution'] ?? $task->tasksMaterial->solution;
+            $task->tasksMaterial->sample_schema_name = $validated['sample_schema_name'] ?? $task->tasksMaterial->sample_schema_name;
+            $task->tasksMaterial->save();
+            DB::commit();
+        } catch (\Throwable $exception) {
+            DB::rollBack();
+            Session::put(SessionKeys::ERROR_MESSAGE->value, 'Ошибка при обновлении: ' . $exception->getMessage());
+        }
 
         Session::put(SessionKeys::SUCCESS_MESSAGE->value, 'Задание успешно обновлено');
 
@@ -87,16 +111,33 @@ final readonly class TaskController extends AdminController
                 'description' => ['required', 'string', 'min: 10', 'max:2048'],
                 'type' => ['required', 'string', 'min:0', 'max:3'],
                 'vip' => ['required', 'integer', 'min:0', 'max:1'],
+                'content' => ['required', 'string', 'min:10', 'max:2048'],
+                'solution' => ['required', 'string', 'min:2', 'max:2048'],
+                'sample_schema_name' => ['required', new Enum(SampleSchemas::class)],
             ]);
 
-            $task = new Task();
-            $task->name = $validated['name'];
-            $task->complexity = $validated['complexity'];
-            $task->category_id = $validated['category_id'];
-            $task->description = $validated['description'];
-            $task->type = $validated['type'];
-            $task->vip = $validated['vip'];
-            $task->save();
+            try {
+                DB::beginTransaction();
+                $task = new Task();
+                $task->name = $validated['name'];
+                $task->complexity = $validated['complexity'];
+                $task->category_id = $validated['category_id'];
+                $task->description = $validated['description'];
+                $task->type = $validated['type'];
+                $task->vip = $validated['vip'];
+                $task->save();
+
+                $taskMaterial = new TasksMaterial();
+                $taskMaterial->task_id = $task->id;
+                $taskMaterial->content = '';
+                $taskMaterial->solution = '';
+                $taskMaterial->sample_schema_name = '';
+
+                DB::commit();
+            } catch (\Throwable $exception) {
+                DB::rollBack();
+                Session::put(SessionKeys::ERROR_MESSAGE->value, 'Ошибка при создании: ' . $exception->getMessage());
+            }
 
             Session::put(SessionKeys::SUCCESS_MESSAGE->value, "Задание '$task->name' успешно создано");
 

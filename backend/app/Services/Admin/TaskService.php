@@ -11,6 +11,7 @@ class TaskService
     public function getAllWithPaginator(): LengthAwarePaginator
     {
         return Task::query()
+            ->with(['tasksMaterial'])
             ->orderBy('id', 'desc')
             ->paginate();
     }
@@ -19,6 +20,7 @@ class TaskService
     {
         return Task::query()
             ->where('id', $id)
+            ->with(['tasksMaterial'])
             ->first();
     }
 }

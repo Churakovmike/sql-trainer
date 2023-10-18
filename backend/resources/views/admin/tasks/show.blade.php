@@ -62,6 +62,27 @@
                 ],
             ])
 
+            <hr>
+            @include('admin.components.forms.textarea', [
+                'name' => 'content',
+                'description' => 'Доп материалы/примечание/подробное описание задания',
+                'value' => $task?->tasksMaterial ? $task->tasksMaterial->content : $postData['content'] ?? '',
+            ])
+
+            @include('admin.components.forms.textarea', [
+                'name' => 'solution',
+                'description' => 'Эталонный пример SQL-запроса, который будет использовать при проверке задания',
+                'value' => $task?->tasksMaterial ? $task->tasksMaterial->solution : $postData['solution'] ?? '',
+            ])
+
+            @include('admin.components.forms.select', [
+                'name' => 'sample_schema_name',
+                'description' => 'На какой тестовой бд применять решение?',
+                'selected' => $task?->tasksMaterial ? $task->tasksMaterial->sample_schema_name : $postData['sample_schema_name'] ?? '',
+                'mainOption' => 'Выберите бд',
+                'options' => \App\Shared\Samples\SampleSchemas::presentForSelect(),
+            ])
+
             <button type="submit" class="btn btn-primary">@if($task)
                     Обновить
                 @else
