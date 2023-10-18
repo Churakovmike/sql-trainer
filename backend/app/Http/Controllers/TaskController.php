@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\Tasks\CheckSolutionRequest;
 use App\Services\Tasks\TaskService;
 use App\Services\Tasks\TaskSolutionService;
 use App\Services\Users\UserTasksService;
@@ -30,23 +31,20 @@ final readonly class TaskController
         return response()->json($task);
     }
 
-    public function checkSolution(int $id)
+    public function checkSolution(int $id, CheckSolutionRequest $request)
     {
 //        $userId = Auth::user()->getAuthIdentifier();
         $userId = 1;
         $task = $this->taskService->getById($id);
 
         abort_if(is_null($task), 404);
-        $stmt = "select * from products order by id desc limit 4;";
-//        $stmt = "show tables;";
 
-        $userSolution = $this->taskSolutionService->getSolution($task, $stmt);
+        $userSolution = $this->taskSolutionService->getSolution($task, $request->getSolution());
         $solution = $this->taskSolutionService->getSolution($task, $task->tasksMaterial->solution);
 
-        //@todo:проверить на массивах большой вложенности, разной сортировке ключей
-        if ($userSolution === $solution) {
-            $diff = $this->taskSolutionService->getSolutionsDiff($userSolution, $solution);
-
+        $userSolutionCmp = md5(serialize($userSolution));
+        $solutionCmp = md5(serialize($solution));
+        if (strcmp($userSolutionCmp, $solutionCmp) === 0) {
             $this->userTasksService->addSuccessfulSolution($userId, $task->id);
             return response()->json();
         }
