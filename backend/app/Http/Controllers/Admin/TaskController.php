@@ -2,7 +2,111 @@
 
 namespace App\Http\Controllers\Admin;
 
-class TaskController extends AdminController
-{
+use App\Models\Task;
+use App\Services\Admin\CategoryService;
+use App\Services\Admin\TaskService;
+use App\Shared\Session\SessionKeys;
+use App\Shared\Urls\UrlGenerator;
+use Illuminate\Contracts\Support\Renderable;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Session;
 
+final readonly class TaskController extends AdminController
+{
+    public function __construct(private TaskService $taskService, private CategoryService $categoryService)
+    {
+    }
+
+    public function index(): Renderable
+    {
+        return view('admin.tasks.index', [
+            'tasks' => $this->taskService->getAllWithPaginator(),
+        ]);
+    }
+
+    public function show(int $id): Renderable|RedirectResponse
+    {
+        $task = $this->taskService->getById($id);
+        if (is_null($task)) {
+            Session::put(SessionKeys::ERROR_MESSAGE->value, "Задание с id: $id не найдено");
+
+            return redirect()->back();
+        }
+
+        return view('admin.tasks.show', [
+            'task' => $task,
+            'categories' => $this->categoryService->getForSelect(),
+        ]);
+    }
+
+    public function update(int $id, Request $request): Renderable|RedirectResponse
+    {
+        $task = $this->taskService->getById($id);
+        if (is_null($task)) {
+            Session::put(SessionKeys::ERROR_MESSAGE->value, "Задание с id: $id не найдено");
+
+            return redirect()->back();
+        }
+
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:256', 'min:10'],
+            'complexity' => ['required', 'integer', 'min:0', 'max:3'],
+            'category_id' => ['required', 'integer', 'exists:categories,id'],
+            'description' => ['required', 'string', 'min: 10', 'max:2048'],
+            'type' => ['required', 'string', 'min:0', 'max:3'],
+            'vip' => ['required', 'integer', 'min:0', 'max:1'],
+        ]);
+
+        $task->name = $validated['name'] ?? $task->name;
+        $task->complexity = $validated['complexity'] ?? $task->complexity;
+        $task->category_id = $validated['category_id'] ?? $task->category_id;
+        $task->description = $validated['description'] ?? $task->description;
+        $task->type = $validated['type'] ?? $task->type;
+        $task->vip = $validated['vip'] ?? $task->vip;
+        $task->save();
+
+        Session::put(SessionKeys::SUCCESS_MESSAGE->value, 'Задание успешно обновлено');
+
+        return view('admin.tasks.show', [
+            'task' => $task,
+            'postData' => Session::getOldInput(),
+            'categories' => $this->categoryService->getForSelect(),
+        ]);
+    }
+
+    public function store(Request $request): Renderable|RedirectResponse
+    {
+        $task = null;
+
+        if ($request->isMethod('post')) {
+            $validated = $request->validate([
+                'name' => ['required', 'string', 'max:256', 'min:10'],
+                'complexity' => ['required', 'integer', 'min:0', 'max:3'],
+                'category_id' => ['required', 'integer', 'exists:categories,id'],
+                'description' => ['required', 'string', 'min: 10', 'max:2048'],
+                'type' => ['required', 'string', 'min:0', 'max:3'],
+                'vip' => ['required', 'integer', 'min:0', 'max:1'],
+            ]);
+
+            $task = new Task();
+            $task->name = $validated['name'];
+            $task->complexity = $validated['complexity'];
+            $task->category_id = $validated['category_id'];
+            $task->description = $validated['description'];
+            $task->type = $validated['type'];
+            $task->vip = $validated['vip'];
+            $task->save();
+
+            Session::put(SessionKeys::SUCCESS_MESSAGE->value, "Задание '$task->name' успешно создано");
+
+            return redirect()->to(UrlGenerator::generateAdminUrl("tasks/$task->id"));
+        }
+
+        return view('admin.tasks.show', [
+            'task' => $task,
+            'postData' => Session::getOldInput(),
+            'categories' => $this->categoryService->getForSelect(),
+        ]);
+    }
 }

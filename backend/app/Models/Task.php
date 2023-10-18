@@ -12,7 +12,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 
 /**
  * @property int $id
- * @property int $user_id
+ * @property string $name
  * @property int $complexity
  * @property int $category_id
  * @property string $description
@@ -36,7 +36,7 @@ class Task extends Model
         return $this->hasOne(TasksMaterial::class);
     }
 
-    public function categories(): BelongsTo
+    public function category(): BelongsTo
     {
         return $this->belongsTo(Category::class);
     }

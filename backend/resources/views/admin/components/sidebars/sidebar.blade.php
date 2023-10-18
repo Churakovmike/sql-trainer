@@ -17,9 +17,9 @@
                 </ul>
             </li>
             <li>
-                <a href="#submenu3" data-bs-toggle="collapse" class="nav-link px-0 align-middle">
+                <a href="#submenu2" data-bs-toggle="collapse" class="nav-link px-0 align-middle">
                     <i class="fs-4 bi-grid"></i> <span class="ms-1 d-none d-sm-inline text-white">Пользователи</span> </a>
-                <ul class="collapse nav flex-column ms-1" id="submenu3" data-bs-parent="#menu">
+                <ul class="collapse nav flex-column ms-1" id="submenu2" data-bs-parent="#menu">
                     <li class="w-100">
                         <a href="{{ \App\Shared\Urls\UrlGenerator::generateAdminUrl('users') }}" class="nav-link px-0"> <span class="d-none d-sm-inline text-white"> - Список пользователей</span></a>
                     </li>
@@ -29,13 +29,25 @@
                 </ul>
             </li>
             <li>
+                <a href="#submenu3" data-bs-toggle="collapse" class="nav-link px-0 align-middle">
+                    <i class="fs-4 bi-grid"></i> <span class="ms-1 d-none d-sm-inline text-white">Задания</span> </a>
+                <ul class="collapse nav flex-column ms-1" id="submenu3" data-bs-parent="#menu">
+                    <li class="w-100">
+                        <a href="{{ \App\Shared\Urls\UrlGenerator::generateAdminUrl('tasks') }}" class="nav-link px-0"> <span class="d-none d-sm-inline text-white"> - Список заданий</span></a>
+                    </li>
+                    <li>
+                        <a href="{{ \App\Shared\Urls\UrlGenerator::generateAdminUrl('tasks/create') }}" class="nav-link px-0"> <span class="d-none d-sm-inline text-white"> - Добавить задание</span></a>
+                    </li>
+                </ul>
+            </li>
+            <li>
                 <a href="#" class="nav-link px-0 align-middle">
                     <i class="fs-4 bi-table"></i> <span class="ms-1 d-none d-sm-inline text-white">Orders</span></a>
             </li>
             <li>
-                <a href="#submenu2" data-bs-toggle="collapse" class="nav-link px-0 align-middle ">
+                <a href="#submenu22222" data-bs-toggle="collapse" class="nav-link px-0 align-middle ">
                     <i class="fs-4 bi-bootstrap"></i> <span class="ms-1 d-none d-sm-inline text-white">Bootstrap</span></a>
-                <ul class="collapse nav flex-column ms-1" id="submenu2" data-bs-parent="#menu">
+                <ul class="collapse nav flex-column ms-1" id="submenu22222" data-bs-parent="#menu">
                     <li class="w-100">
                         <a href="#" class="nav-link px-0"> <span class="d-none d-sm-inline text-white">Item</span> 1</a>
                     </li>
@@ -45,9 +57,9 @@
                 </ul>
             </li>
             <li>
-                <a href="#submenu3" data-bs-toggle="collapse" class="nav-link px-0 align-middle">
+                <a href="#submenu33333" data-bs-toggle="collapse" class="nav-link px-0 align-middle">
                     <i class="fs-4 bi-grid"></i> <span class="ms-1 d-none d-sm-inline text-white">Products</span> </a>
-                <ul class="collapse nav flex-column ms-1" id="submenu3" data-bs-parent="#menu">
+                <ul class="collapse nav flex-column ms-1" id="submenu33333" data-bs-parent="#menu">
                     <li class="w-100">
                         <a href="#" class="nav-link px-0"> <span class="d-none d-sm-inline text-white">Product</span> 1</a>
                     </li>

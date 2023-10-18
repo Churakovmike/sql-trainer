@@ -45,6 +45,12 @@ Route::group(['prefix' => '/panelofsuperpower/v73', 'middleware' => []], functio
     Route::any('/users/create', [UserController::class, 'store']);
     Route::get('/users/{id}', [UserController::class, 'show']);
     Route::post('/users/{id}', [UserController::class, 'update']);
+
+    //задания
+    Route::get('/tasks', [\App\Http\Controllers\Admin\TaskController::class, 'index']);
+    Route::any('/tasks/create', [\App\Http\Controllers\Admin\TaskController::class, 'store']);
+    Route::get('/tasks/{id}', [\App\Http\Controllers\Admin\TaskController::class, 'show']);
+    Route::post('/tasks/{id}', [\App\Http\Controllers\Admin\TaskController::class, 'update']);
 });
 
 //нужна реализация

@@ -21,4 +21,14 @@ final readonly class CategoryService
             ->where('id', $id)
             ->first();
     }
+
+    public function getForSelect(): array
+    {
+        $categories = Category::query()
+            ->select('id', 'name')
+            ->get()
+            ->toArray();
+
+        return array_map(fn($category) => ['value' => $category['id'], 'name' => $category['name']], $categories);
+    }
 }
