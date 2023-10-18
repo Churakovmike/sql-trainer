@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\TaskController;
@@ -33,6 +34,12 @@ Route::middleware(['auth', 'throttle:100,1'])->group(function () {
 Route::group(['prefix' => '/panelofsuperpower/v73', 'middleware' => []], function () {
     Route::get('/', [DashboardController::class, 'index']);
 
+    //категории
+    Route::get('/categories', [CategoryController::class, 'index']);
+    Route::get('/categories/{id}', [CategoryController::class, 'show']);
+    Route::post('/categories/{id}', [CategoryController::class, 'update']);
+
+    //пользователи
     Route::get('/users', [UserController::class, 'index']);
     Route::get('/users/{id}', [UserController::class, 'show']);
     Route::post('/users/{id}', [UserController::class, 'update']);

@@ -14,10 +14,14 @@
         <div class="row flex-nowrap">
             @include('admin.components.sidebars.sidebar')
 
-            @yield('content')
+            <div class="col py-3">
+                @include('admin.components.alerts.alerts')
+
+                @yield('content')
+            </div>
+
         </div>
     </div>
-
 
 </main>
 </body>
