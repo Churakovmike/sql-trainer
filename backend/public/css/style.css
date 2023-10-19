@@ -1007,10 +1007,33 @@ select {
 }
 
 .pagination {
-    max-width: 250px;
+    display: flex;
+    float: left;
+    /*max-width: 250px;*/
     text-align: center;
-    border: 1px solid #000;
+    border: 1px solid #dee2e6;
     border-collapse: collapse
+}
+
+.page-item {
+
+}
+
+.page-link {
+    display: block;
+    padding: 0.5rem 0.75rem;
+    line-height: 1.25;
+    border: 1px solid #dee2e6;
+}
+
+.page-item:hover {
+    background-color: #e9ecef;
+    border-color: #dee2e6;
+    text-decoration: none;
+}
+
+.page-item.active:hover {
+    background-color: #367a3f;
 }
 
 .pagination__item {
@@ -1021,7 +1044,8 @@ select {
 }
 
 .pagination__item:hover {
-    color: #fff;
+    /*color: #fff;*/
+    color: #4CAF50;
     background-color: #367a3f;
     transition: all .3s ease
 }

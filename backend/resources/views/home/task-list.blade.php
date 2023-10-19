@@ -33,12 +33,6 @@
         </div>
 
         {{ $tasks->links() }}
-        <table class="pagination">
-            <td class="pagination__item">Previous</td>
-            <td class="pagination__item">1</td>
-            <td class="pagination__item">2</td>
-            <td class="pagination__item">3</td>
-            <td class="pagination__item">Next</td>
-        </table>
+
     </div>
 @endsection
