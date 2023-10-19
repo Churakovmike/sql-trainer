@@ -52,6 +52,6 @@ final readonly class TaskController
         return response()->json([
             'userSolution' => $userSolution,
             'solution' => $solution,
-        ]);
+        ], 400);
     }
 }
