@@ -5,7 +5,10 @@
  */
 
 import './bootstrap';
-import { createApp } from 'vue';
+// import { createApp } from 'vue/dist/vue.esm-bundler';
+import {createApp} from 'vue'
+
+import App from './App.vue'
 
 /**
  * Next, we will create a fresh Vue application instance. You may then begin
@@ -13,7 +16,9 @@ import { createApp } from 'vue';
  * to use in your application's views. An example is included for you.
  */
 
-const app = createApp({});
+createApp(App).mount("#app")
+
+// const app = createApp({});
 //
 // import ExampleComponent from './components/ExampleComponent.vue';
 // app.component('example-component', ExampleComponent);
@@ -36,4 +41,4 @@ const app = createApp({});
  * scaffolding. Otherwise, you will need to add an element yourself.
  */
 
-app.mount('#app');
+// app.mount('#app');
