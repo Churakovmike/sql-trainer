@@ -23,12 +23,32 @@ use Illuminate\Support\Facades\Route;
 //});
 
 Route::get('/', [HomeController::class, 'index']);
+Route::get('/tasks', [HomeController::class, 'tasks']);
+Route::get('/tasks/{id}', [HomeController::class, 'showTask']);
 \Illuminate\Support\Facades\Auth::routes();
 
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 
 
 Route::middleware(['auth', 'throttle:100,1'])->group(function () {
+});
+
+// api для клиентской части
+Route::group(['prefix' => '/webapi', 'middleware' => []], function () {
+//нужна реализация
+    Route::get('/categories', []);
+    Route::get('/categories/{}', []);
+
+//список заданий для прохождения
+    Route::get('/tasks', [TaskController::class, 'index']);
+    Route::get('/tasks/{id}', [TaskController::class, 'show']);
+
+//действия пользователя с заданиями
+    Route::post('/tasks/{id}/check-solution', [TaskController::class, 'checkSolution']);
+
+//работа с профилем пользователя
+    Route::post('/profile/settings');
+    Route::get('/profile'); //должен быть доступен только самому пользователю
 });
 
 //роуты админки
@@ -54,18 +74,3 @@ Route::group(['prefix' => '/panelofsuperpower/v73', 'middleware' => []], functio
     Route::get('/tasks/{id}', [\App\Http\Controllers\Admin\TaskController::class, 'show']);
     Route::post('/tasks/{id}', [\App\Http\Controllers\Admin\TaskController::class, 'update']);
 });
-
-//нужна реализация
-Route::get('/categories', []);
-Route::get('/categories/{}', []);
-
-//список заданий для прохождения
-Route::get('/tasks', [TaskController::class, 'index']);
-Route::get('/tasks/{id}', [TaskController::class, 'show']);
-
-//действия пользователя с заданиями
-Route::post('/tasks/{id}/check-solution', [TaskController::class, 'checkSolution']);
-
-//работа с профилем пользователя
-Route::post('/profile/settings');
-Route::get('/profile'); //должен быть доступен только самому пользователю
