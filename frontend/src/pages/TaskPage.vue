@@ -80,7 +80,7 @@ export default {
   },
   data() {
     return {
-      showResultsFlag: false,
+      showResultsFlag: true,
       modalVisible: false,
     }
   },

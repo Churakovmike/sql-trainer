@@ -24,23 +24,38 @@ window.onload = function() {
 };
 
 async function checkSolution() {
-    let solutionElement = document.getElementsByName('code');
-    //пустой элемент, покрывает элемент ошибками
-    if (solutionElement[0].value === '') {
-        solutionElement[0].classList.add('error-solution');
+    let solutionElement = document.querySelector('.CodeMirror');
+    //если пустой элемент, покрывает редактор ошибками
+    if (window.editor.getValue() === '') {
+        solutionElement.classList.add('error-solution');
+        return;
     }
 
-    solutionElement[0].classList.remove('error-solution')
-    let userSolution = document.getElementsByName('code')[0].value;
+    solutionElement.classList.remove('error-solution')
     let taskId = document.getElementsByName('task_id')[0].value
-    console.log(window.editor.getValue())
 
     apiRequest(`/webapi/tasks/${taskId}/check-solution`, 'POST', {solution: window.editor.getValue()})
         .then(response => handleResponse(response))
 }
 
-function handleResponse(response) {
-    console.log(response);
+async function handleResponse(response) {
+    switch (response.status) {
+        case 200:
+            console.log('успешно')
+            break;
+        case 422:
+            console.log('ошибка валидации')
+            break;
+        case 400:
+            renderErrorSolution(await response.json());
+            break;
+        case 500:
+            console.log('еб твою')
+            break;
+    }
+
+    let data = await response.json();
+    console.log(data);
     console.log('хендлим респонз')
 }
 
@@ -57,4 +72,8 @@ async function apiRequest(url, method, data) {
         redirect: "follow",
         body: JSON.stringify(data)
     })
+}
+
+function renderErrorSolution(userSolution, solution) {
+
 }

@@ -11,7 +11,9 @@
                         <div class="task-item">
                             <p class="task-item__title">{{ $task->name }}</p>
                             <div class="task-item__right">
-                                <p class="task-item__count">14</p>
+                                @if(count($task->usersTask) > 0)
+                                    <p class="task-item__count">✔</p>
+                                @endif
                                 <a href="{{ "tasks/$task->id" }}" class="button task-item__button">
                                     <img src="/image/arrow.svg" alt="arrow">
                                 </a>

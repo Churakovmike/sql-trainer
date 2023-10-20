@@ -1130,14 +1130,16 @@ select {
     display: grid;
     row-gap: 1ch;
 }
-.error-solution {
-    border-color: #eb4b4b;
-}
-.error-solution:active, .error-solution:focus {
-    box-shadow: 0 5px 10px 0 rgb(235 75 75 / 50%);
-}
 
 .CodeMirror {
     width: 75%;
     border: 1px solid #367a3f;
+    box-shadow: 0 5px 10px 0 rgb(76 173 89 / 50%);
+}
+.error-solution {
+    border: 1px solid #eb4b4b;
+    box-shadow: none;
+}
+.error-solution:active, .error-solution:focus {
+    box-shadow: 0 5px 10px 0 rgb(235 75 75 / 50%);
 }

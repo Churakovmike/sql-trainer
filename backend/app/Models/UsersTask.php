@@ -15,6 +15,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property bool $status
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
+ * @property int $attempts;
  * @property User $user
  * @property Task $task
  */

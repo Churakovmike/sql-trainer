@@ -5,12 +5,14 @@
 
 ` ./vendor/bin/sail up`
 
+либо
+
+`docker-compose up -d`
+
 проект будет доступен по адресу http://localhost:8095/
 
-для админки необходимо отдельно накатить миграции
-`php artisan voyager:install`
+админка лежит по пути http://localhost:8066/panelofsuperpower/v73#
 
-затем необходимо создать своего локально админа для доступа в админку
-
-`php artisan voyager:admin your@email.com --create`
-
+дока по редактору кода CodeMirror:
+- https://codemirror.net/docs/guide/
+- https://codemirror.net/5/mode/sql/

@@ -20,8 +20,10 @@ class HomeController extends Controller
 
     public function tasks(Request $request, TaskService $taskService): Renderable
     {
+        //        $userId = Auth::user()->getAuthIdentifier();
+        $userId = 1;
         return view('home.task-list', [
-            'tasks' => $taskService->getAllWithPagination(),
+            'tasks' => $taskService->getAllWithPaginationWithUser($userId),
         ]);
     }
 

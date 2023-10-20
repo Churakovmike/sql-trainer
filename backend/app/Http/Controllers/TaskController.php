@@ -49,6 +49,8 @@ final readonly class TaskController
             return response()->json();
         }
 
+        $this->userTasksService->addTaskSolutionTry($userId, $task->id);
+
         return response()->json([
             'userSolution' => $userSolution,
             'solution' => $solution,
