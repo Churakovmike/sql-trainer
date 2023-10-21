@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\Tasks\CheckSolutionRequest;
+use App\Http\Resources\Tasks\TaskSolutionsDiff;
 use App\Services\Tasks\TaskService;
 use App\Services\Tasks\TaskSolutionService;
 use App\Services\Users\UserTasksService;
@@ -39,8 +40,14 @@ final readonly class TaskController
 
         abort_if(is_null($task), 404);
 
-        $userSolution = $this->taskSolutionService->getSolution($task, $request->getSolution());
-        $solution = $this->taskSolutionService->getSolution($task, $task->tasksMaterial->solution);
+        try {
+            $userSolution = $this->taskSolutionService->getSolution($task, $request->getSolution());
+            $solution = $this->taskSolutionService->getSolution($task, $task->tasksMaterial->solution);
+        } catch (\Exception $exception) {
+            return response()->json(['message' => 'error'], 422);
+        } catch (\Throwable $exception) {
+            return response()->json(['message' => 'error'], 422);
+        }
 
         $userSolutionCmp = md5(serialize($userSolution));
         $solutionCmp = md5(serialize($solution));
@@ -51,9 +58,6 @@ final readonly class TaskController
 
         $this->userTasksService->addTaskSolutionTry($userId, $task->id);
 
-        return response()->json([
-            'userSolution' => $userSolution,
-            'solution' => $solution,
-        ], 400);
+        return response()->json(new TaskSolutionsDiff($userSolution, $solution), 400);
     }
 }

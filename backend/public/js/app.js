@@ -2,24 +2,21 @@ document.addEventListener("DOMContentLoaded", () => {
     document.querySelector('.checkSolution').addEventListener('click', checkSolution)
 });
 
-window.onload = function() {
-    var mime = 'text/x-mariadb';
-    // get mime type
-    if (window.location.href.indexOf('mime=') > -1) {
-        mime = window.location.href.substr(window.location.href.indexOf('mime=') + 5);
-    }
+window.onload = function () {
     window.editor = CodeMirror.fromTextArea(document.getElementById('code'), {
-        mode: mime,
+        mode: 'text/x-mariadb',
         indentWithTabs: true,
         smartIndent: true,
         lineNumbers: true,
-        matchBrackets : true,
+        matchBrackets: true,
         autofocus: true,
         extraKeys: {"Ctrl-Space": "autocomplete"},
-        hintOptions: {tables: {
+        hintOptions: {
+            tables: {
                 users: ["name", "score", "birthDate"],
                 countries: ["name", "population", "size"]
-        }}
+            }
+        }
     });
 };
 
@@ -41,22 +38,22 @@ async function checkSolution() {
 async function handleResponse(response) {
     switch (response.status) {
         case 200:
-            console.log('успешно')
+            document.querySelector('.error-solution-message').innerHTML = 'Задание успешно решено! <a href="/tasks" class="button" style="color: white">Обратно к списку заданий</a>'
+            document.querySelector('.checkSolution').remove()
             break;
         case 422:
-            console.log('ошибка валидации')
+            document.querySelector('.CodeMirror').classList.add('error-solution');
+            document.querySelector('.error-solution-message').innerHTML = 'Проверьте правильность синтаксиса!'
             break;
         case 400:
+            document.querySelector('.CodeMirror').classList.add('error-solution');
+            document.querySelector('.error-solution-message').innerHTML = 'Ошибка при проверке задания!'
             renderErrorSolution(await response.json());
             break;
         case 500:
-            console.log('еб твою')
+            console.log(await response.json())
             break;
     }
-
-    let data = await response.json();
-    console.log(data);
-    console.log('хендлим респонз')
 }
 
 async function apiRequest(url, method, data) {
@@ -74,6 +71,6 @@ async function apiRequest(url, method, data) {
     })
 }
 
-function renderErrorSolution(userSolution, solution) {
-
+function renderErrorSolution(data) {
+    console.log(data)
 }

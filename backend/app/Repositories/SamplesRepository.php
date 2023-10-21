@@ -14,6 +14,8 @@ class SamplesRepository
     private function db(string $schemaName): \SQLite3
     {
         $db = new \SQLite3(storage_path("databaseSamples/{$schemaName}.sqlite"), SQLITE3_OPEN_READONLY);
+        $db->enableExceptions(true);
+        $db->enableExtendedResultCodes(true);
 
         return $db;
     }
