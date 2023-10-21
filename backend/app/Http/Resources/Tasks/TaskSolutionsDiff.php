@@ -23,6 +23,7 @@ class TaskSolutionsDiff implements \JsonSerializable
 
     private function transformToTableView(array $solution): array
     {
+        //заменить на array_udiff($this->userSolution, $this->solution, 'callbackfunction'); чтобы подсветить где что не так в запросе
         return $solution;
     }
 }

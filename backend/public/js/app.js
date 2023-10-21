@@ -51,7 +51,6 @@ async function handleResponse(response) {
             renderErrorSolution(await response.json());
             break;
         case 500:
-            console.log(await response.json())
             break;
     }
 }
@@ -71,6 +70,44 @@ async function apiRequest(url, method, data) {
     })
 }
 
+/**
+ * @param data
+ * @param data.solution
+ * @param data.userSolution
+ */
 function renderErrorSolution(data) {
-    console.log(data)
+    document.querySelector('.task-page__results').style.visibility = 'visible'
+    fillSolutionTable(data.userSolution, document.querySelector('.userSolution'));
+    fillSolutionTable(data.solution, document.querySelector('.taskSolution'));
+}
+
+function fillSolutionTable(solution, tableRoot) {
+    let resultContainer = tableRoot.querySelector('.table-results__table');
+    resultContainer.innerHTML = '';
+    for (let i = 0; i < solution.length; i++) {
+        if (i === 0) {
+            //рендер шапки таблицы
+            let head = document.createElement('tr')
+            head.classList.add('table-results__row');
+            for (const [key, value] of Object.entries(solution[i])) {
+                let headCell = document.createElement('th')
+                headCell.classList.add('table-results__item')
+                headCell.innerHTML = key;
+                head.appendChild(headCell)
+                resultContainer.appendChild(head)
+            }
+        }
+
+        let resultRow = document.createElement('tr')
+        resultRow.classList.add('table-results__row')
+        for (const [key, value] of Object.entries(solution[i])) {
+            let resultCell = document.createElement('td')
+            resultCell.classList.add('table-results__item')
+            resultCell.innerHTML = value;
+            resultRow.appendChild(resultCell)
+            // console.log(`${key}: ${value}`);
+            resultContainer.appendChild(resultRow)
+        }
+
+    }
 }
