@@ -19,16 +19,20 @@ class SyncTasks extends Command
 
     private function sync(): void
     {
+        $bar = $this->output->createProgressBar(count(config('tasks.base-tasks')));
+        $bar->start();
         foreach (config('tasks.base-tasks') as $task) {
             try {
                 DB::beginTransaction();
                 $this->syncTask($task);
+                $bar->advance();
                 DB::commit();
             } catch (\Throwable $exception) {
                 DB::rollBack();
                 $this->error($exception);
             }
         }
+        $bar->finish();
     }
 
     private function syncTask(array $baseTask): void
