@@ -3,7 +3,7 @@
 
 @section('content')
     <div class="task-list-page__content content">
-        <div class="bread-crumbs task-list-page__crumbs"> Главная/Задания/Список заданий/Создание таблиц</div>
+        @include('components.breadcrumbs')
         <div class="task-list-page__tasks">
             <div class="task-list-page__table task-list border">
                 <div class="wrapper">

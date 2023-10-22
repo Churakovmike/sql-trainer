@@ -8,7 +8,7 @@
 
 @section('content')
     <div class="task-page__wrapper content">
-        <div class="bread-crumbs"> Главная/Задания/Список заданий/Создание таблиц/Задание</div>
+        @include('components.breadcrumbs')
         <div class="task-page__content">
             <div class="task-page__task">
                 <div class="do-task task-page__do-task"><h2 class="do-task__title">{{ $task->name }}</h2>
