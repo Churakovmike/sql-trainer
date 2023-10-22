@@ -28,7 +28,8 @@ Route::get('/tasks/{id}', [HomeController::class, 'showTask']);
 \Illuminate\Support\Facades\Auth::routes();
 
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
-
+Route::get('/terms/user', [HomeController::class, 'termsOfUser']);
+Route::get('/terms/cookie', [HomeController::class, 'termsOfCookie']);
 
 Route::middleware(['auth', 'throttle:100,1'])->group(function () {
 });

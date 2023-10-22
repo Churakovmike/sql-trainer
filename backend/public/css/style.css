@@ -1144,3 +1144,6 @@ select {
 .error-solution:active, .error-solution:focus {
     box-shadow: 0 5px 10px 0 rgb(235 75 75 / 50%);
 }
+.policy {
+    text-decoration: underline;
+}

@@ -39,4 +39,14 @@ class HomeController extends Controller
             'task' => $task,
         ]);
     }
+
+    public function termsOfUser(): Renderable
+    {
+        return view('home.terms-of-user');
+    }
+
+    public function termsOfCookie(): Renderable
+    {
+        return view('home.terms-of-cookie');
+    }
 }
