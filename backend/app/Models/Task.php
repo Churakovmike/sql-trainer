@@ -20,6 +20,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
  * @property boolean $vip
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
+ * @property string $uniqId
  * @property UsersTask $usersTask
  * @property TasksMaterial $tasksMaterial
  * @property Category $category

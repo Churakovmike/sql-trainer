@@ -42,6 +42,7 @@ final readonly class UserTasksService
         $userTasks->user_id = $userId;
         $userTasks->task_id = $taskId;
         $userTasks->attempts = 0;
+        $userTasks->status = UserTaskStatuses::TRY_SOLUTION;
         $userTasks->save();
 
         return $userTasks;

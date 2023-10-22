@@ -23,7 +23,7 @@
             </div>
             <div class="task-page__info"><h3 class="task-page__info-title">Материалы</h3>
                 <div class="task-page__info-text">
-                    {{ $task->description }}
+                    {!! $task->tasksMaterial->content !!}
                 </div>
                 <button class="button task-page__download"> Скачать SQL-код</button>
             </div>

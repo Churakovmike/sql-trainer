@@ -706,6 +706,7 @@
 .task-page__info {
     display: flex;
     flex-direction: column;
+    flex-basis: 25rem;
     justify-content: center;
     align-self: flex-start;
     gap: 15px;
@@ -1146,4 +1147,14 @@ select {
 }
 .policy {
     text-decoration: underline;
+}
+.table-material, .tr-material, .td-material {
+    border: 1px solid black;
+    border-collapse: collapse;
+    /*text-align: left;*/
+}
+.table-material {
+    overflow-x:auto;
+    text-align: center;
+    width: 100%;
 }

@@ -12,7 +12,15 @@
 проект будет доступен по адресу http://localhost:8095/
 
 админка лежит по пути http://localhost:8066/panelofsuperpower/v73#
+новые путь к сайту http://localhost:8066
 
 дока по редактору кода CodeMirror:
 - https://codemirror.net/docs/guide/
 - https://codemirror.net/5/mode/sql/
+
+
+после обновления на сервере обязательно выполнять команду:
+```composer post-deploy```
+
+базовое наполнение бд заданиями по сэмплу testsamples
+```php artisan tasks:sync```
