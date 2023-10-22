@@ -1092,6 +1092,9 @@ select {
     cursor: pointer;
     transition: all .3s ease
 }
+.nav-item:visited {
+    color: white;
+}
 
 .nav-item:active, .nav-item:hover {
     background-color: #367a3f;
@@ -1157,4 +1160,24 @@ select {
     overflow-x:auto;
     text-align: center;
     width: 100%;
+}
+.login-label {
+    margin-bottom: 10px;
+}
+.login-input {
+    border: 1px solid black;
+    border-radius: 5px;
+    width: 55%;
+    height: 40px;
+    padding: 5px 5px 5px 5px;
+    margin-bottom: 5px;
+    margin-top: 5px;
+}
+.is-invalid {
+    border-color: #dc3545;
+}
+.invalid-feedback {
+    color: #dc3545;
+    margin-bottom: 10px;
+    display: inline-block;
 }
