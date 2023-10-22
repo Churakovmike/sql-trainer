@@ -22,7 +22,15 @@ $url = $category
             @enderror
         </div>
 
-        <button type="submit" class="btn btn-primary">@if($category) Обновить @else Создать @endif</button>
+        @include('admin.components.forms.input', [
+            'name' => 'uniqId',
+            'description' => 'Уникальный идентификатор для обновления через консоль',
+            'type' => 'text',
+            'value' => $category ? $category->uniqId : $postData['uniqId'] ?? '',
+        ])
+
+
+            <button type="submit" class="btn btn-primary">@if($category) Обновить @else Создать @endif</button>
         </form>
     </div>
 

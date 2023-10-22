@@ -12,6 +12,7 @@
             <th scope="col">Email</th>
             <th scope="col">Дата подтверждения почты</th>
             <th scope="col">VIP</th>
+            <th scope="col">Роль</th>
             <th scope="col">Дата создания</th>
             <th scope="col">Дата обновления</th>
             <th scope="col">Управление</th>
@@ -24,6 +25,7 @@
                     <td>{{ $user->email }}</td>
                     <td>{{ $user->email_verified_at }}</td>
                     <td>{{ $user->vip }}</td>
+                    <td>{{ $user->role ?? 'user' }}</td>
                     <td>{{ $user->created_at }}</td>
                     <td>{{ $user->updated_at }}</td>
                     <td><a href="{{ \App\Shared\Urls\UrlGenerator::generateAdminUrl("users/$user->id") }}">Перейти</a></td>

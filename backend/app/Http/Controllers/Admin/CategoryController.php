@@ -47,9 +47,13 @@ final readonly class CategoryController extends AdminController
             return redirect()->back();
         }
 
-        $validated = $request->validate(['categoryName' => ['required', 'string', 'max:30']]);
+        $validated = $request->validate([
+            'categoryName' => ['required', 'string', 'max:30'],
+            'uniqId' => ['required', 'string', 'min:5', 'max:64'],
+        ]);
 
         $category->name = $validated['categoryName'] ?? $category->name;
+        $category->uniqId = $validated['uniqId'] ?? $category->uniqId;
         $category->save();
 
         Session::put(SessionKeys::SUCCESS_MESSAGE->value, 'Категория успешно обновлена');
@@ -64,10 +68,14 @@ final readonly class CategoryController extends AdminController
         $category = null;
 
         if ($request->isMethod('post')) {
-            $validated = $request->validate(['categoryName' => ['required', 'string', 'max:30']]);
+            $validated = $request->validate([
+                'categoryName' => ['required', 'string', 'max:30'],
+                'uniqId' => ['required', 'string', 'min:5', 'max:64'],
+            ]);
 
             $category = new Category();
             $category->name = $validated['categoryName'];
+            $category->uniqId = $validated['uniqId'];
             $category->save();
 
             Session::put(SessionKeys::SUCCESS_MESSAGE->value, "Категория '$category->name' успешно создана");

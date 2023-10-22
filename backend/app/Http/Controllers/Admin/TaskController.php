@@ -63,6 +63,7 @@ final readonly class TaskController extends AdminController
             'content' => ['required', 'string', 'min:10', 'max:2048'],
             'solution' => ['required', 'string', 'min:2', 'max:2048'],
             'sample_schema_name' => ['required', new Enum(SampleSchemas::class)],
+            'uniqId' => ['required', 'string', 'min:5', 'max:64'],
         ]);
 
         try {
@@ -73,6 +74,7 @@ final readonly class TaskController extends AdminController
             $task->description = $validated['description'] ?? $task->description;
             $task->type = $validated['type'] ?? $task->type;
             $task->vip = $validated['vip'] ?? $task->vip;
+            $task->uniqId = $validated['uniqId'] ?? $task->uniqId;
             $task->save();
 
             if (!$task->tasksMaterial) {
@@ -114,6 +116,7 @@ final readonly class TaskController extends AdminController
                 'content' => ['required', 'string', 'min:10', 'max:2048'],
                 'solution' => ['required', 'string', 'min:2', 'max:2048'],
                 'sample_schema_name' => ['required', new Enum(SampleSchemas::class)],
+                'uniqId' => ['required', 'string', 'min:5', 'max:64'],
             ]);
 
             try {
@@ -125,6 +128,7 @@ final readonly class TaskController extends AdminController
                 $task->description = $validated['description'];
                 $task->type = $validated['type'];
                 $task->vip = $validated['vip'];
+                $task->uniqId = $validated['uniqId'];
                 $task->save();
 
                 $taskMaterial = new TasksMaterial();

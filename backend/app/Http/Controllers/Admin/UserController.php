@@ -53,12 +53,14 @@ final readonly class UserController extends AdminController
             'email' => ['required', 'string', 'max:64', 'min:7'],
             'password' => ['nullable', 'string', 'min:8', 'max:128'],
             'vip' => ['required', 'integer', 'max:30', 'min:0'],
+            'role' => ['required', 'string', 'nullable', 'in:user,admin'],
         ]);
 
         $user->name = $validated['name'] ?? $user->name;
         $user->email = $validated['email'] ?? $user->email;
         $user->password = $validated['password'] ? Hash::make($validated['password']) : $user->password;
         $user->vip = $validated['vip'] ?? $user->vip;
+        $user->role = $validated['role'] ?? $user->role;
         $user->save();
 
         Session::put(SessionKeys::SUCCESS_MESSAGE->value, 'Пользователь успешно обновлен');
@@ -79,6 +81,7 @@ final readonly class UserController extends AdminController
                 'email' => ['required', 'string', 'max:64', 'min:7'],
                 'password' => ['required', 'string', 'min:8', 'max:128'],
                 'vip' => ['required', 'integer', 'max:30', 'min:0'],
+                'role' => ['required', 'string', 'nullable', 'in:user,admin'],
             ]);
 
             $user = new User();
@@ -86,6 +89,7 @@ final readonly class UserController extends AdminController
             $user->email = $validated['email'];
             $user->password = Hash::make($validated['password']);
             $user->vip = $validated['vip'];
+            $user->role = $validated['role'];
             $user->save();
 
             Session::put(SessionKeys::SUCCESS_MESSAGE->value, "Пользователь '$user->name' успешно создан");

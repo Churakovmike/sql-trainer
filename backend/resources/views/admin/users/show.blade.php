@@ -41,6 +41,17 @@
                 'value' => $user ? $user->vip : $postData['vip'] ?? 0,
             ])
 
+            @include('admin.components.forms.select', [
+			    'name' => 'role',
+			    'description' => 'Роль',
+			    'selected' => $user ? $user->role : $postData['role'] ?? '',
+			    'mainOption' => 'Выберите роль',
+			    'options' => [
+					['value' => 'user', 'name' => 'user'],
+					['value' => 'admin', 'name' => 'admin'],
+                ],
+            ])
+
             <button type="submit" class="btn btn-primary">@if($user)
                     Обновить
                 @else

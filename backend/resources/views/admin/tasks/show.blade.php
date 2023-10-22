@@ -21,6 +21,13 @@
 	            'value' => $task ? $task->name : $postData['name'] ?? '',
             ])
 
+            @include('admin.components.forms.input', [
+                'name' => 'uniqId',
+                'description' => 'Уникальный идентификатор для обновления через консоль',
+                'type' => 'text',
+                'value' => $task ? $task->uniqId : $postData['uniqId'] ?? '',
+            ])
+
             @include('admin.components.forms.textarea', [
                 'name' => 'description',
 	            'description' => 'Описание задания',

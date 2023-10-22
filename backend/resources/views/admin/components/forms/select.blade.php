@@ -1,5 +1,6 @@
 <div class="mb-3">
-    <select class="form-select" required aria-label="select example" name="{{ $name }}">
+    <label for="{{ $name }}" class="form-label">{{ $description }}</label>
+    <select class="form-select" required aria-label="select example" name="{{ $name }}" id="{{ $name }}">
         @if ($mainOption)
             <option value="">{{ $mainOption }}</option>
         @endif
