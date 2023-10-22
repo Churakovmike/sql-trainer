@@ -12,7 +12,7 @@
         <div class="task-page__content">
             <div class="task-page__task">
                 <div class="do-task task-page__do-task"><h2 class="do-task__title">{{ $task->name }}</h2>
-                    <p class="do-task__text">{{ $task->description }}</p>
+                    <p class="do-task__text">{!! $task->description !!}</p>
                     <div class="invalid-solution error-solution-message">Введите запрос</div>
                     <textarea class="textarea" name="code" id="code">select * from products;</textarea>
                     <input type="hidden" name="task_id" value="{{ $task->id }}">

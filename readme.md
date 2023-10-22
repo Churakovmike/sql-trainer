@@ -18,9 +18,13 @@
 - https://codemirror.net/docs/guide/
 - https://codemirror.net/5/mode/sql/
 
+тестовая sqllite субд лежит под гитом по пути - backend/storage/databaseSamples/testsamples.sqlite
+она легко подключается в шторме. ВНИМАНИЕ! все ее изменения лежат под гитом!любые правки необходимо внимательно проверять!
+
+
 
 после обновления на сервере обязательно выполнять команду:
 ```composer post-deploy```
 
 базовое наполнение бд заданиями по сэмплу testsamples
-```php artisan tasks:sync```
+```php artisan tasks:sync``` или ```make sync```

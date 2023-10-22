@@ -40,6 +40,7 @@ async function handleResponse(response) {
         case 200:
             document.querySelector('.error-solution-message').innerHTML = 'Задание успешно решено! <a href="/tasks" class="button" style="color: white">Обратно к списку заданий</a>'
             document.querySelector('.checkSolution').remove()
+            document.querySelector('.task-page__results').style.visibility = 'hidden'
             break;
         case 422:
             document.querySelector('.CodeMirror').classList.add('error-solution');
@@ -86,7 +87,6 @@ function fillSolutionTable(solution, tableRoot) {
     resultContainer.innerHTML = '';
     for (let i = 0; i < solution.length; i++) {
         if (i === 0) {
-            //рендер шапки таблицы
             let head = document.createElement('tr')
             head.classList.add('table-results__row');
             for (const [key, value] of Object.entries(solution[i])) {
@@ -105,9 +105,7 @@ function fillSolutionTable(solution, tableRoot) {
             resultCell.classList.add('table-results__item')
             resultCell.innerHTML = value;
             resultRow.appendChild(resultCell)
-            // console.log(`${key}: ${value}`);
             resultContainer.appendChild(resultRow)
         }
-
     }
 }

@@ -4,7 +4,7 @@ namespace App\Services\Tasks;
 
 enum TaskComplexity: int
 {
-    // уровень простых выборок без агрегирующий операций, только select () where ()
+    // уровень простых выборок без агрегирующий операций, только select () where ()/count
     case NOVICE = 0;
     // уровень выборок с агрегирующими функциями, без сложных джойнов и подзапросов
     case MEDIUM = 1;

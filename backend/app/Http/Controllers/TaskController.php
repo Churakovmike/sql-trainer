@@ -7,7 +7,9 @@ use App\Http\Resources\Tasks\TaskSolutionsDiff;
 use App\Services\Tasks\TaskService;
 use App\Services\Tasks\TaskSolutionService;
 use App\Services\Users\UserTasksService;
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 
 final readonly class TaskController
 {
@@ -20,7 +22,7 @@ final readonly class TaskController
 
     public function index()
     {
-        return response()->json($this->taskService->getAllWithPagination()->toArray());
+        return response()->json($this->taskService->getAllWithPaginationWithUser(1)->toArray());
     }
 
     public function show(int $id)
@@ -44,9 +46,11 @@ final readonly class TaskController
             $userSolution = $this->taskSolutionService->getSolution($task, $request->getSolution());
             $solution = $this->taskSolutionService->getSolution($task, $task->tasksMaterial->solution);
         } catch (\Exception $exception) {
-            return response()->json(['message' => 'error'], 422);
+            Log::error('ошибка при проверке задания', ['error' => $exception->getMessage(), 'line' => $exception->getLine(), 'trace' => $exception->getTrace()]);
+            return response()->json(['message' => App::isLocal() ? $exception->getMessage() : 'error'], 422);
         } catch (\Throwable $exception) {
-            return response()->json(['message' => 'error'], 422);
+            Log::error('ошибка при проверке задания', ['error' => $exception->getMessage(), 'line' => $exception->getLine(), 'trace' => $exception->getTrace()]);
+            return response()->json(['message' => App::isLocal() ? $exception->getMessage() : 'error'], 422);
         }
 
         $userSolutionCmp = md5(serialize($userSolution));
