@@ -21,6 +21,7 @@ use Carbon\Carbon;
  * @property string $remember_token
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
+ * @property string|null $role
  * @property bool $vip
  */
 class User extends Authenticatable

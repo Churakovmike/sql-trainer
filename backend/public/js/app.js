@@ -51,6 +51,8 @@ async function handleResponse(response) {
             document.querySelector('.error-solution-message').innerHTML = 'Ошибка при проверке задания!'
             renderErrorSolution(await response.json());
             break;
+        case 401:
+            window.location.href = '/login'
         case 500:
             break;
     }

@@ -8,15 +8,14 @@ use App\Services\Tasks\TaskService;
 use App\Services\Tasks\TaskSolutionService;
 use App\Services\Users\UserTasksService;
 use Illuminate\Support\Facades\App;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 
-final readonly class TaskController
+final class TaskController extends Controller
 {
     public function __construct(
-        private TaskService $taskService,
-        private TaskSolutionService $taskSolutionService,
-        private UserTasksService $userTasksService
+        private readonly TaskService $taskService,
+        private readonly TaskSolutionService $taskSolutionService,
+        private readonly UserTasksService $userTasksService
     ) {
     }
 
@@ -36,8 +35,7 @@ final readonly class TaskController
 
     public function checkSolution(int $id, CheckSolutionRequest $request)
     {
-//        $userId = Auth::user()->getAuthIdentifier();
-        $userId = 1;
+        $userId = $this->getAuthUserId();
         $task = $this->taskService->getById($id);
 
         abort_if(is_null($task), 404);

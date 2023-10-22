@@ -11,7 +11,7 @@
                         <div class="task-item">
                             <p class="task-item__title">{{ $task->name }}</p>
                             <div class="task-item__right">
-                                @if(count($task->usersTask) > 0)
+                                @if($task->relationLoaded('usersTask') && count($task->usersTask) > 0)
                                     <p class="task-item__count">✔</p>
                                 @endif
                                 <a href="{{ "tasks/$task->id" }}" class="button task-item__button">

@@ -7,21 +7,6 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\TaskController;
 use Illuminate\Support\Facades\Route;
 
-/*
-|--------------------------------------------------------------------------
-| Web Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register web routes for your application. These
-| routes are loaded by the RouteServiceProvider and all of them will
-| be assigned to the "web" middleware group. Make something great!
-|
-*/
-
-//Route::get('/', function () {
-//    return view('welcome');
-//});
-
 Route::get('/', [HomeController::class, 'index']);
 Route::get('/tasks', [HomeController::class, 'tasks']);
 Route::get('/tasks/{id}', [HomeController::class, 'showTask']);
@@ -31,11 +16,8 @@ Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name
 Route::get('/terms/user', [HomeController::class, 'termsOfUser']);
 Route::get('/terms/cookie', [HomeController::class, 'termsOfCookie']);
 
-Route::middleware(['auth', 'throttle:100,1'])->group(function () {
-});
-
 // api для клиентской части
-Route::group(['prefix' => '/webapi', 'middleware' => []], function () {
+Route::group(['prefix' => '/webapi', 'middleware' => ['auth', 'throttle:10,1']], function () {
 //нужна реализация
     Route::get('/categories', []);
     Route::get('/categories/{}', []);
@@ -53,8 +35,7 @@ Route::group(['prefix' => '/webapi', 'middleware' => []], function () {
 });
 
 //роуты админки
-//Route::group(['prefix' => '/panelofsuperpower/v73', 'middleware' => ['auth', 'admin']], function () {
-Route::group(['prefix' => '/panelofsuperpower/v73', 'middleware' => []], function () {
+Route::group(['prefix' => '/panelofsuperpower/v73', 'middleware' => ['auth', 'admin']], function () {
     Route::get('/', [DashboardController::class, 'index']);
 
     //категории
