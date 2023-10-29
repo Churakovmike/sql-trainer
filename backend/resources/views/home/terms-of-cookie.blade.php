@@ -6,31 +6,34 @@
         <div class="task-list-page__tasks">
             <div class="task-list-page__table task-list border">
                 <div class="wrapper">
-                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore</p>
-                    <p>et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut </p>
-                    <p>aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum </p>
-                    <p>dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia</p>
-                    <p>deserunt mollit anim id est laborum</p>
-                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore</p>
-                    <p>et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut </p>
-                    <p>aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum </p>
-                    <p>dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia</p>
-                    <p>deserunt mollit anim id est laborum</p>
-                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore</p>
-                    <p>et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut </p>
-                    <p>aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum </p>
-                    <p>dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia</p>
-                    <p>deserunt mollit anim id est laborum</p>
-                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore</p>
-                    <p>et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut </p>
-                    <p>aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum </p>
-                    <p>dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia</p>
-                    <p>deserunt mollit anim id est laborum</p>
-                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore</p>
-                    <p>et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut </p>
-                    <p>aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum </p>
-                    <p>dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia</p>
-                    <p>deserunt mollit anim id est laborum</p>
+                    <h1>Условия пользования проекта</h1>
+
+                    <h2>1. Введение</h2>
+                    <p>Данные Условия пользования проекта (далее - "Условия") регулируют использование вами нашего веб-сайта <a href="https://sql-trainer.com/">https://sql-trainer.com/</a> (далее - "Сайт") и всех связанных с ним услуг. Пожалуйста, внимательно ознакомьтесь с этими Условиями, прежде чем использовать Сайт.</p>
+
+                    <h2>2. Регистрация и учетная запись</h2>
+                    <p>2.1. Для доступа к определенным функциям Сайта может потребоваться регистрация.</p>
+                    <p>2.2. Вы несете ответственность за конфиденциальность своей учетной записи и пароля.</p>
+                    <p>2.3. Вы соглашаетесь предоставлять точные и актуальные данные при регистрации.</p>
+
+                    <h2>3. Использование Сайта</h2>
+                    <p>3.1. Вы соглашаетесь использовать Сайт только в образовательных целях и в соответствии с применимыми законами.</p>
+                    <p>3.2. Запрещается использование Сайта для распространения вредоносного или незаконного контента.</p>
+
+                    <h2>4. Контент и авторские права</h2>
+                    <p>4.1. Весь контент, размещенный на Сайте, защищен авторскими правами.</p>
+                    <p>4.2. Вы несете ответственность за соблюдение авторских прав при использовании контента с Сайта.</p>
+
+                    <h2>5. Отказ от ответстввенности</h2>
+                    <p>5.1. Сайт предоставляется "как есть" без каких-либо гарантий.</p>
+                    <p>5.2. Мы не несем ответственности за ошибки, неточности или недостоверность информации на Сайте.</p>
+
+                    <h2>6. Изменения и прекращение</h2>
+                    <p>6.1. Мы оставляем за собой право вносить изменения в Сайт или прекращать его работу без уведомления.</p>
+
+                    <h2>7. Согласие с Условиями</h2>
+                    <p>7.1. Продолжая использовать Сайт, вы соглашаетесь с этими Условиями.</p>
+                    <p>7.2. Если вы не согласны с Условиями, пожалуйста, прекратите использование Сайта.</p>
                 </div>
             </div>
         </div>

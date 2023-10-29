@@ -14,7 +14,7 @@ final readonly class Breadcrumbs
         $breadcrumbs = [
             ['name' => 'Главная', 'url' => '/home', 'text' => ''],
             ['name' => 'Задания', 'url' => '/tasks', 'text' => 'tasks'],
-            ['name' => 'Пользовательское соглашение', 'url' => '/terms/user', 'text' => 'user'],
+            ['name' => 'Пользовательское соглашение и Политика использования кук', 'url' => '/terms/user', 'text' => 'user'],
             ['name' => 'Условия пользования проекта', 'url' => '/terms/cookie', 'text' => 'cookie'],
             ['name' => 'Категории', 'url' => '/categories', 'text' => 'categories'],
             ['name' => 'Профиль', 'url' => '/profile', 'text' => 'profile'],

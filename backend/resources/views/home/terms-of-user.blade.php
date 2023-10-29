@@ -6,31 +6,31 @@
         <div class="task-list-page__tasks">
             <div class="task-list-page__table task-list border">
                 <div class="wrapper">
-                       <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore</p>
-                       <p>et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut </p>
-                       <p>aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum </p>
-                       <p>dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia</p>
-                       <p>deserunt mollit anim id est laborum</p>
-                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore</p>
-                    <p>et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut </p>
-                    <p>aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum </p>
-                    <p>dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia</p>
-                    <p>deserunt mollit anim id est laborum</p>
-                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore</p>
-                    <p>et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut </p>
-                    <p>aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum </p>
-                    <p>dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia</p>
-                    <p>deserunt mollit anim id est laborum</p>
-                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore</p>
-                    <p>et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut </p>
-                    <p>aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum </p>
-                    <p>dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia</p>
-                    <p>deserunt mollit anim id est laborum</p>
-                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore</p>
-                    <p>et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut </p>
-                    <p>aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum </p>
-                    <p>dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia</p>
-                    <p>deserunt mollit anim id est laborum</p>
+                    <h1>Пользовательское соглашение</h1>
+                    <p>1. Введение</p>
+                    <p>Данное Пользовательское соглашение (далее - "Соглашение") регулирует использование вами нашего веб-сайта https://sql-trainer.com/ (далее - "Сайт") и всех связанных с ним услуг. Пожалуйста, внимательно ознакомьтесь с этим Соглашением, прежде чем использовать Сайт.</p>
+                    <p>2. Условия использования</p>
+                    <p>2.1. Использование Сайта подразумевает ваше согласие с этим Соглашением и соблюдение всех применимых законов и правил.</p>
+                    <p>2.2. Вы несете ответственность за конфиденциальность своих учетных данных и пароля, используемых для доступа к Сайту.</p>
+                    <p>2.3. Вы соглашаетесь не использовать Сайт для распространения вредоносного или незаконного контента.</p>
+                    <p>3. Отказ от ответственности</p>
+                    <p>3.1. Сайт предоставляется "как есть" без каких-либо гарантий.</p>
+                    <p>3.2. Мы не несем ответственности за ошибки, неточности или недостоверность информации на Сайте.</p>
+                    <p>4. Изменения и прекращение</p>
+                    <p>4.1. Мы оставляем за собой право вносить изменения в Сайт или прекращать его работу без уведомления.</p>
+                    <h1>Политика использования файлов cookie</h1>
+                    <p>1. Введение</p>
+                    <p>Данная Политика описывает, как мы используем файлы cookie на нашем Сайте https://sql-trainer.com/ для улучшения пользовательского опыта.</p>
+                    <p>2. Типы файлов cookie</p>
+                    <p>2.1. Файлы cookie, необходимые для работы Сайта.</p>
+                    <p>2.2. Файлы cookie для анализа и статистики.</p>
+                    <p>2.3. Файлы cookie, размещенные третьими лицами (например, для рекламы).</p>
+                    <p>3. Управление файлами cookie</p>
+                    <p>3.1. Вы можете управлять файлами cookie в настройках вашего браузера.</p>
+                    <p>3.2. Отключение файлов cookie может повлиять на функциональность Сайта.</p>
+                    <p>4. Согласие</p>
+                    <p>4.1. Продолжая использовать Сайт, вы соглашаетесь с использованием файлов cookie в соответствии с нашей Политикой.</p>
+
                 </div>
             </div>
         </div>
