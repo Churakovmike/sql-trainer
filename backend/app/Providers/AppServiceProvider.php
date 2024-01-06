@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Services\ViewComposers\Breadcrumbs;
 use Illuminate\Pagination\Paginator;
+use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 

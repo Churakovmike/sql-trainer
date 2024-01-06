@@ -10,7 +10,7 @@ use App\Services\Users\UserTasksService;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Log;
 
-final class TaskController extends Controller
+class TaskController extends Controller
 {
     public function __construct(
         private readonly TaskService $taskService,

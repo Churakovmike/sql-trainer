@@ -18,4 +18,12 @@ export default defineConfig({
         }),
         vue(),
     ],
+    server: {
+        hmr: {
+            host: 'localhost',
+            watch: {
+                usePolling: true,
+            },
+        },
+    },
 });

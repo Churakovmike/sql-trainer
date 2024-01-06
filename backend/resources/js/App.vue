@@ -1,11 +1,12 @@
-<template>
-    <h1> Hello, Vuejs with Laravel </h1>
-</template>
+<template></template>
 <script>
-export default {
-    setup() {
 
-    }
+export default {
+    // setup() {
+    //     console.log('test log');
+    // },
+    // mounted() {
+    //     console.log('mounted')
+    // }
 }
 </script>
-
