@@ -19,7 +19,7 @@ class TaskService
             });
         }
 
-        return $query->paginate();
+        return $query->paginate(10);
     }
 
     public function getById(int $id): ?Task

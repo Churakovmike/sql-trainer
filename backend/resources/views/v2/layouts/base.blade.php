@@ -6,6 +6,7 @@
     <title>SQL trainer</title>
     @vite('resources/css/app.css')
 </head>
+
 <body class="">
 
 <div class="header">
@@ -24,45 +25,9 @@
         <div class="auth-required"><a href="#" class="menu-link">Регистрация</a></div>
     </div>
 </div>
-<div class="content">
-    <div class="side-bar">
-        left-side bar
-    </div>
-    <div class="main-container">
-        <div class="breadcrumbs">
-            <a class="breadcrumb-link" href="#">Главная</a> /
-            <a class="breadcrumb-link" href="#">Список заданий</a> /
-            <a class="breadcrumb-link" href="#">Задание №1</a>
-        </div>
-        <div class="main-container-header"><h1>Список заданий</h1></div>
-        <div class="task-list">
-            @for($i = 1; $i <= 11; $i++)
-            <a href="#" class="task-card">
-                <div class="task-card-title-container">
-                    <div class="task-card-title">#{{ $i }} Вывести имена всех людей, которые есть в базе данных магазина</div>
-                    <div class="task-card-marks"><img src="/image/success-icon.svg"></div>
-                </div>
 
-                <div class="task-card-content-delimiter"></div>
-                <div class="task-card-footer">
-                    <div class="task-card-rating">
-                        <img src="/image/star-yellow.svg" alt="">
-                        <img src="/image/star-yellow.svg" alt="">
-                        <img src="/image/star-grey.svg" alt="">
-                        <img src="/image/star-grey.svg" alt="">
-                        <img src="/image/star-grey.svg" alt="">
-                    </div>
-                    <div class="task-card-category">Задачи с собеседований</div>
-                    <div class="task-card-stats">Пользователей решило: 10</div>
-                </div>
-            </a>
-            @endfor
-        </div>
-    </div>
-    <div class="side-bar">
-        right-side bar
-    </div>
-</div>
+@yield('content')
+
 <div class="footer">
     <div class="footer-row">
         <div class="footer-column">

@@ -9,7 +9,7 @@ class HomeController extends \App\Http\Controllers\HomeController
 {
     public function index(Request $request): Renderable
     {
-        return view('v2.home', [
+        return view('v2.task-list', [
             'message' => 'Test message alert'
         ]);
     }

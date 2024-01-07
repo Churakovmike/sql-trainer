@@ -22,7 +22,7 @@ class HomeController extends Controller
     {
         $userId = $this->getAuthUserId();
 
-        return view('home.task-list', [
+        return view('v2.task-list', [
             'tasks' => $taskService->getAllWithPaginationWithUser($userId),
         ]);
     }
