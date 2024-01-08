@@ -14,6 +14,9 @@ Route::get('/tasks/{id}', [HomeController::class, 'showTask']);
 \Illuminate\Support\Facades\Auth::routes();
 Route::get('/profile', [\App\Http\Controllers\v2\ProfileController::class, 'index']);
 
+Route::get('/articles', [\App\Http\Controllers\v2\ArticleController::class, 'index']);
+Route::get('/articles/{id}', [\App\Http\Controllers\v2\ArticleController::class, 'view']);
+
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 Route::get('/home/v2', [\App\Http\Controllers\v2\HomeController::class, 'index'])->name('home');
 Route::get('/terms/user', [HomeController::class, 'termsOfUser']);

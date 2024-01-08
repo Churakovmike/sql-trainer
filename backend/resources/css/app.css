@@ -106,6 +106,7 @@ h3 {
 .menu-link {
     text-decoration: none;
     text-transform: uppercase;
+    color: #c9cccf;
 }
 .auth-link {
     color: #c9cccf;
