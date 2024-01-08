@@ -6,7 +6,7 @@
         <div class="main-container">
             <div class="pretty-container">
                 <div class="pretty-container-column">
-                    <div class="login-title"><h1>Войти по email</h1></div>
+                    <div class="login-title"><h1>Регистрация</h1></div>
                     <div class="login-form">
                         <form method="POST" action="{{ route('register') }}">
                             <div class="form-input">

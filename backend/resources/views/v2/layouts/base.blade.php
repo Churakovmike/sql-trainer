@@ -22,7 +22,18 @@
         <div class="header-links-item"><a href="#" class="menu-link">Ссылка</a></div>
     </div>
     <div class="header-auth">
-        <div class="auth-required"><a href="#" class="menu-link">Регистрация</a></div>
+        @auth()
+            <div class="header-links-item"><a href="/profile" class="menu-link auth-link">Профиль</a></div>
+            <div class="header-links-item"><a href="{{ route('logout') }}" class="menu-link auth-link" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">Выход</a></div>
+            <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
+                @csrf
+            </form>
+        @endauth
+        @guest()
+            <div class="header-links-item"><a href="/login" class="menu-link auth-link">Вход</a></div>
+            <div class="header-links-item"><a href="/register" class="menu-link auth-link">Регистрация</a></div>
+        @endguest
+
     </div>
 </div>
 

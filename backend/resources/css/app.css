@@ -107,10 +107,18 @@ h3 {
     text-decoration: none;
     text-transform: uppercase;
 }
-.menu-link:visited {
+.auth-link {
     color: #c9cccf;
 }
-.menu-link:visited,.menu-link:hover {
+.auth-link:visited {
+    color: #c9cccf !important;
+    text-decoration: none;
+}
+.menu-link:visited {
+    color: #c9cccf;
+    text-decoration: none;
+}
+.menu-link:hover {
     color: #c9cccf;
     text-decoration: none;
 }
@@ -137,6 +145,7 @@ h3 {
 .header-auth {
     display: flex;
     margin-left: auto;
+    height: 100%;
 }
 .footer {
     display: flex;
