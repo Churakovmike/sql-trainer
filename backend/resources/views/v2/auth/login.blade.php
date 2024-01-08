@@ -10,7 +10,7 @@
                     <div class="login-form">
                         <form method="POST" action="{{ route('login') }}">
                             <div class="form-input">
-                                <label for="email">{{ __('Email Address') }}</label>
+                                <label for="email">{{ __('Email') }}</label>
                                 <input id="email" type="email" class="input @error('email') is-invalid @enderror" name="email" value="{{ old('email') }}" required autocomplete="email" autofocus>
                                 @error('email')
                                 <span class="invalid-feedback" role="alert">
@@ -19,7 +19,7 @@
                                 @enderror
                             </div>
                             <div class="form-input">
-                                <label for="password">{{ __('Password') }}</label>
+                                <label for="password">{{ __('Пароль') }}</label>
                                 <input id="password" type="password" class="input @error('password') is-invalid @enderror" name="password" required autocomplete="current-password">
 
                                 @error('password')
@@ -33,13 +33,13 @@
                                     <input class="form-check-input" type="checkbox" name="remember" id="remember" {{ old('remember') ? 'checked' : '' }}>
 
                                     <label class="form-check-label" for="remember">
-                                        {{ __('Remember Me') }}
+                                        {{ __('Запомнить меня') }}
                                     </label>
                                 </div>
                             </div>
                             <div class="form-submit">
                                 <button type="submit" class="button btn-normal">
-                                    {{ __('Login') }}
+                                    {{ __('Вход') }}
                                 </button>
                             </div>
                             @csrf
