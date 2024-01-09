@@ -4,8 +4,16 @@
     <div class="content">
         <div class="side-bar left-sidebar"></div>
         <div class="main-container">
-            <div class="task-list">
-                sdfdsfsdfkdjsfhskfjhskfjhksjhkdhsdfdsfsdfkdjsfhskfjhskfjhksjhkdhsdfdsfsdfkdjsfhskfjhskfjhksjhkdhsdfdsfsdfkdjsfhskfjhskfjhksjhkdh
+            <div class="pretty-container">
+                <div class="pretty-container-column">
+                    <div class="error-404">
+                        <div class="error-404-title">404</div>
+                        <div class="error-404-content">
+                            <p>Мы не смогли найти для вас подходящий контент :(</p>
+                        </div>
+                        <div class="error-404-footer">Вернуться на&nbsp;<a href="/">главную</a></div>
+                    </div>
+                </div>
             </div>
         </div>
         <div class="side-bar right-sidebar">

@@ -107,6 +107,7 @@ h3 {
     text-decoration: none;
     text-transform: uppercase;
     color: #c9cccf;
+    white-space: nowrap;
 }
 .auth-link {
     color: #c9cccf;
@@ -415,10 +416,13 @@ ul > li {
     border-radius: 10px;
     box-shadow: 0 2px 2px 0 rgb(33 33 33 / 10%);
     transition: box-shadow .2s ease-in-out;
-    margin-bottom: 8%;
+    margin-bottom: 2%;
     font-size: 1.2em;
     font-family: "font700", "Arial", serif;
     flex-shrink: 1;
+}
+.pretty-container:hover {
+    box-shadow: 2px 6px 6px 0 rgb(33 33 33 / 10%);
 }
 .pretty-container-column {
     flex-basis: 100%;
@@ -505,4 +509,61 @@ ul > li {
     align-items: center;
     justify-content: center;
     text-align: left;
+}
+.error-404 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+.error-404-title {
+    display: flex;
+    font-size: 8em;
+}
+.error-404-content {
+    display: flex;
+    font-size: 1.2em;
+}
+.error-404-footer {
+    display: flex;
+    font-size: 1.2em;
+}
+.error-404-footer > a {
+    color: grey;
+}
+.error-404-footer > a:visited {
+    color: grey;
+}
+.article-card {
+    display: flex;
+    flex-direction: column;
+}
+.article-card-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9em;
+    padding: 5px;
+}
+.article-card-title {
+    text-align: left;
+    padding: 5px;
+    font-size: 1.2em;
+    font-weight: bold;
+}
+.article-card-description {
+    text-align: left;
+    padding: 5px;
+}
+.article-card-content {
+    padding: 5px;
+}
+.article-card-link {
+    color: black;
+    text-decoration: none;
+}
+.article-card-footer {
+    padding: 5px;
+}
+.article-card-content-stat {
+    padding: 5px;
 }

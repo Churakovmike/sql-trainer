@@ -16,10 +16,12 @@
         </div>
     </div>
     <div class="header-links">
-        <div class="header-links-item active"><a href="#" class="menu-link">Задания</a></div>
+        <div class="header-links-item active"><a href="{{ route('tasks.index') }}" class="menu-link">Задания</a></div>
+        <div class="header-links-item"><a href="{{ route('articles.index') }}" class="menu-link">Статьи</a></div>
+        <div class="header-links-item"><a href="#" class="menu-link">Новости</a></div>
         <div class="header-links-item"><a href="#" class="menu-link">Тесты</a></div>
         <div class="header-links-item"><a href="#" class="menu-link">Справочник</a></div>
-        <div class="header-links-item"><a href="#" class="menu-link">Ссылка</a></div>
+        <div class="header-links-item"><a href="#" class="menu-link">О проекте</a></div>
     </div>
     <div class="header-auth">
         @auth()
