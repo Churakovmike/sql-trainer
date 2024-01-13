@@ -12,7 +12,9 @@ export default defineConfig({
         laravel({
             input: [
                 'resources/css/app.css',
+                'resources/css/tasks/task-editor.css',
                 'resources/js/app.js',
+                'resources/js/tasks/index.js'
             ],
             refresh: true,
         }),

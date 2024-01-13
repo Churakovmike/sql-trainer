@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [HomeController::class, 'index']);
 Route::get('/tasks', [HomeController::class, 'tasks'])->name('tasks.index');
 Route::get('/tasks/{id}', [HomeController::class, 'showTask']);
+Route::get('/tasks/{id}/v2', [\App\Http\Controllers\v2\TaskController::class, 'view']);
 \Illuminate\Support\Facades\Auth::routes();
 Route::get('/profile', [\App\Http\Controllers\v2\ProfileController::class, 'index']);
 
