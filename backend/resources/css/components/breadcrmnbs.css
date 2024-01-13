@@ -1,0 +1,8 @@
+.breadcrumbs {
+    color: grey;
+    text-decoration: none;
+    display: flex;
+}
+.breadcrumb-link {
+    color: grey;
+}

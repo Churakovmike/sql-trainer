@@ -1,0 +1,24 @@
+.error-404 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+.error-404-title {
+    display: flex;
+    font-size: 8em;
+}
+.error-404-content {
+    display: flex;
+    font-size: 1.2em;
+}
+.error-404-footer {
+    display: flex;
+    font-size: 1.2em;
+}
+.error-404-footer > a {
+    color: grey;
+}
+.error-404-footer > a:visited {
+    color: grey;
+}

@@ -1,0 +1,25 @@
+.pretty-container {
+    display: flex;
+    /*flex-direction: column;*/
+    color: black;
+    text-decoration: none;
+    padding: 20px;
+    background-color: #ffffff;
+    width: 80%;
+    border-radius: 10px;
+    box-shadow: 0 2px 2px 0 rgb(33 33 33 / 10%);
+    transition: box-shadow .2s ease-in-out;
+    margin-bottom: 2%;
+    font-size: 1.2em;
+    font-family: "font700", "Arial", serif;
+    flex-shrink: 1;
+}
+.pretty-container:hover {
+    box-shadow: 2px 6px 6px 0 rgb(33 33 33 / 10%);
+}
+.pretty-container-column {
+    flex-basis: 100%;
+}
+.pretty-container-column.small-column {
+    flex-basis: 50%;
+}
