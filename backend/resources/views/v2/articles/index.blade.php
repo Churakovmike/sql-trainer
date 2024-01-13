@@ -1,4 +1,5 @@
 @extends('v2.layouts.base')
+@php($text = str_repeat('Тут пачка отформатированного текста.', 20))
 
 @section('content')
     <div class="content">
@@ -16,10 +17,7 @@
                         <div class="article-card-title">Стоит или не стоит использовать sql базы данных в 2024 году?</div>
                         <div class="article-card-description">Разберемся а стоит ли оно того? Или этот текст уже всем надоел и все знают что sql базы самый топ среди топов</div>
                         <div class="article-card-content">
-                            <div>тут пачка отформатированного текста</div>
-                            <div>тут пачка отформатированного текста</div>
-                            <div>тут пачка отформатированного текста</div>
-                            <div>тут пачка отформатированного текста</div>
+                            <div>{{ mb_strimwidth($text, 0, 255, '...') }}</div>
                         </div>
                         </a>
                         <div class="article-card-content-stat">

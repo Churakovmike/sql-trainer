@@ -15,7 +15,7 @@ Route::get('/tasks/{id}', [HomeController::class, 'showTask']);
 Route::get('/profile', [\App\Http\Controllers\v2\ProfileController::class, 'index']);
 
 Route::get('/articles', [\App\Http\Controllers\v2\ArticleController::class, 'index'])->name('articles.index');
-Route::get('/articles/{id}', [\App\Http\Controllers\v2\ArticleController::class, 'view']);
+Route::get('/articles/{id}', [\App\Http\Controllers\v2\ArticleController::class, 'view'])->name('articles.show');
 
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 Route::get('/home/v2', [\App\Http\Controllers\v2\HomeController::class, 'index'])->name('home');
