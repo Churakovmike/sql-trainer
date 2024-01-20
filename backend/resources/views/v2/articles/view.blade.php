@@ -1,3 +1,4 @@
+<?php /** @var \App\Models\Article $article */ ?>
 @extends('v2.layouts.base')
 @php($text = str_repeat('Тут пачка отформатированного текста.', 20))
 
@@ -9,18 +10,18 @@
             <div class="articles-list">
                 <div class="article-card pretty-container">
                     <div class="article-card-header">
-                        <div class="author">sql-master.com</div>
-                        <div class="created_at">2024-12-31</div>
+                        <div class="author">{{ $article->user->name }}</div>
+                        <div class="created_at">{{ $article->updated_at->toDateString() }}</div>
                     </div>
                     <div href="#" class="article-card-link">
-                        <div class="article-card-title">Стоит или не стоит использовать sql базы данных в 2024 году?</div>
-                        <div class="article-card-description">Разберемся а стоит ли оно того? Или этот текст уже всем надоел и все знают что sql базы самый топ среди топов</div>
+                        <div class="article-card-title">{{ $article->title }}</div>
+                        <div class="article-card-description">{{ $article->description }}</div>
                         <div class="article-card-content">
-                            <p>{{ str_repeat($text, 5) }}</p>
+                            {!! $article->content !!}
                         </div>
                     </div>
                     <div class="article-card-content-stat">
-                        <div class="article-views">SVG 20</div>
+                        <div class="article-views">SVG {{ $article->views_count }}</div>
                     </div>
                     <div class="article-card-footer"></div>
                 </div>

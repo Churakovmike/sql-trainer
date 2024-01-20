@@ -6,6 +6,7 @@ class UrlGenerator
 {
     private const ADMIN_PREFIX = '/panelofsuperpower/v73/';
     private const TASK_URL = 'tasks';
+    private const ARTICLE_URL = 'articles';
 
     public static function generate(): string
     {
@@ -20,5 +21,10 @@ class UrlGenerator
     public static function generateUrlToTask(string $id): string
     {
         return self::TASK_URL . '/' . $id;
+    }
+
+    public static function generateUrlToArticle(string $id): string
+    {
+        return self::ARTICLE_URL . '/' . $id;
     }
 }
