@@ -62,4 +62,12 @@ Route::group(['prefix' => '/panelofsuperpower/v73', 'middleware' => ['auth', 'ad
     Route::any('/tasks/create', [\App\Http\Controllers\Admin\TaskController::class, 'store']);
     Route::get('/tasks/{id}', [\App\Http\Controllers\Admin\TaskController::class, 'show']);
     Route::post('/tasks/{id}', [\App\Http\Controllers\Admin\TaskController::class, 'update']);
+
+    //Статьи
+    Route::get('/articles', [\App\Http\Controllers\Admin\ArticleController::class, 'index']);
+    Route::any('/articles/create', [\App\Http\Controllers\Admin\ArticleController::class, 'store']);
+    Route::get('/articles/{id}', [\App\Http\Controllers\Admin\ArticleController::class, 'show']);
+    Route::post('/articles/{id}', [\App\Http\Controllers\Admin\ArticleController::class, 'update']);
+    Route::get('/articles/{id}/publish', [\App\Http\Controllers\Admin\ArticleController::class, 'publish']);
+
 });

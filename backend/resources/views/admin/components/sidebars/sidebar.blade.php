@@ -45,6 +45,18 @@
                 </ul>
             </li>
             <li>
+                <a href="#submenu4" data-bs-toggle="collapse" class="nav-link px-0 align-middle">
+                    <i class="fs-4 bi-grid"></i> <span class="ms-1 d-none d-sm-inline text-white">Статьи</span> </a>
+                <ul class="collapse nav flex-column ms-1" id="submenu4" data-bs-parent="#menu">
+                    <li class="w-100">
+                        <a href="{{ \App\Shared\Urls\UrlGenerator::generateAdminUrl('articles') }}" class="nav-link px-0"> <span class="d-none d-sm-inline text-white"> - Список статей</span></a>
+                    </li>
+                    <li>
+                        <a href="{{ \App\Shared\Urls\UrlGenerator::generateAdminUrl('articles/create') }}" class="nav-link px-0"> <span class="d-none d-sm-inline text-white"> - Добавить статью</span></a>
+                    </li>
+                </ul>
+            </li>
+            <li>
                 <a href="#" class="nav-link px-0 align-middle">
                     <i class="fs-4 bi-table"></i> <span class="ms-1 d-none d-sm-inline text-white">Orders</span></a>
             </li>

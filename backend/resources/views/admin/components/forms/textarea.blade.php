@@ -5,7 +5,7 @@
         id="{{ $name }}"
         placeholder="Required example textarea"
         name="{{ $name }}"
-        required
+        {{ $attributes ?? 'required' }}
     >{{ $value ?? '' }}</textarea>
     @error($name)
     <div id="{{ $name }}" class="invalid-feedback">{{ $message }}
