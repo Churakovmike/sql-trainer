@@ -8,6 +8,23 @@
 
 @extends('admin.layout')
 
+@section('header-extensions')
+{{-- взято отсюда https://webdevpuneet.com/ckeditor-5-full-demo-with-code/#gsc.tab=0   version - 5/35/3.2--}}
+{{--<script src="/js/ckeditor.js"></script>--}}
+<script src="https://cdn.ckeditor.com/ckeditor5/39.0.0/super-build/ckeditor.js"></script>
+    <style>
+        .ck-editor__editable[role="textbox"] {
+            /* Editing area */
+            min-height: 200px;
+        }
+        .ck-content .image {
+            /* Block images */
+            max-width: 80%;
+            margin: 20px auto;
+        }
+    </style>
+@endsection
+
 @section('content')
     <div class="row p-5 gap-3">
         <h3>Задания / @if ($task) {{ $task->id }}: {{ $task->name }} @else Создание @endif</h3>
@@ -32,6 +49,7 @@
                 'name' => 'description',
 	            'description' => 'Описание задания',
 	            'value' => $task ? $task->description : $postData['description'] ?? '',
+	            'class' => 'form-editor',
             ])
 
             @include('admin.components.forms.input', [

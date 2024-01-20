@@ -1,8 +1,8 @@
 <div class="mb-3">
-    <label for="validationTextarea" class="form-label">{{ $description }}</label>
+    <label for="{{ $name }}" class="form-label">{{ $description }}</label>
     <textarea
-        class="form-control {{-- is-invalid --}}"
-        id="validationTextarea"
+        class="form-control {{-- is-invalid --}} {{ $class ?? '' }}"
+        id="{{ $name }}"
         placeholder="Required example textarea"
         name="{{ $name }}"
         required

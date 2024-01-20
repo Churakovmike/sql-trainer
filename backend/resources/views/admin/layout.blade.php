@@ -6,6 +6,8 @@
     <link rel="icon" href="/favicon.png" type="image/x-icon">
     <link href="/css/bootstrap.css" rel="stylesheet">
     <script src="/js/bootstrap.js"></script>
+    <script src="/superpower/index.js"></script>
+    @yield('header-extensions')
 </head>
 
 <body>
@@ -22,7 +24,6 @@
 
         </div>
     </div>
-
 </main>
 </body>
 </html>
