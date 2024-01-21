@@ -1,4 +1,5 @@
 import * as monaco from 'monaco-editor';
+import data from "bootstrap/js/src/dom/data.js";
 // import editorWorker from 'monaco-editor/esm/vs/editor/editor.worker'
 // import jsWorker from 'monaco-editor/esm/vs/language/typescript/ts.worker'
 
@@ -10,8 +11,6 @@ import * as monaco from 'monaco-editor';
 //           `)}`;
 //     }
 // };
-
-
 
 window.MonacoEnvironment = {
     //последний рабочий варинат
@@ -31,8 +30,7 @@ window.MonacoEnvironment = {
     // }
 }
 
-const value = 'select * from users;'
-
+const value = 'select name from products;'
 
 function createDependencyProposals(range) {
     return [
@@ -42,40 +40,15 @@ function createDependencyProposals(range) {
             range: range
         },
         {
-            label: 'SELECT_KEK',
-            insertText: 'SELECT_KEK ',
+            label: 'WHERE',
+            insertText: 'WHERE ',
             range: range
         },
-        // {
-        //     label: '"lodash"',
-        //     kind: monaco.languages.CompletionItemKind.Function,
-        //     documentation: "The Lodash library exported as Node.js modules.",
-        //     insertText: '"lodash": "*"',
-        //     range: range,
-        // },
-        // {
-        //     label: '"express"',
-        //     kind: monaco.languages.CompletionItemKind.Function,
-        //     documentation: "Fast, unopinionated, minimalist web framework",
-        //     insertText: '"express": "*"',
-        //     range: range,
-        // },
-        // {
-        //     label: '"mkdirp"',
-        //     kind: monaco.languages.CompletionItemKind.Function,
-        //     documentation: "Recursively mkdir, like <code>mkdir -p</code>",
-        //     insertText: '"mkdirp": "*"',
-        //     range: range,
-        // },
-        // {
-        //     label: '"my-third-party-library"',
-        //     kind: monaco.languages.CompletionItemKind.Function,
-        //     documentation: "Describe your library here",
-        //     insertText: '"${1:my-third-party-library}": "${2:1.2.3}"',
-        //     insertTextRules:
-        //     monaco.languages.CompletionItemInsertTextRule.InsertAsSnippet,
-        //     range: range,
-        // },
+        {
+            label: 'FROM',
+            insertText: 'FROM ',
+            range: range
+        },
     ];
 }
 
@@ -107,17 +80,126 @@ monaco.languages.registerCompletionItemProvider("sql", {
     },
 });
 
+document.addEventListener("DOMContentLoaded", () => {
+     window.myEditor = monaco.editor.create(document.getElementById("task-container"), {
+        value: value,
+        language: "sql",
+        automaticLayout: true,
+        theme: "vs",
+        // useShadowDOM: true,
+        minimap: {
+            enabled: false
+        },
+        fontSize: "16px",
+        // scrollbar: {
+        //     vertical:"hidden",
+        //     horizontal: "hidden",
+        //     handleMouseWheel:false,
+        // },
+        // overviewRulerLanes: 0,
+        wordWrap: 'on',
+    });
+    document.querySelector('.check-solution-btn').addEventListener('click', checkSolution)
+    console.log(myEditor.getModel().getValue())
 
-const myEditor = monaco.editor.create(document.getElementById("container"), {
-    value: value,
-    language: "sql",
-    automaticLayout: true,
-    theme: "vs",
-    // useShadowDOM: true,
-    minimap: {
-        enabled: false
-    },
-    fontSize: "16px",
 });
 
-console.log(myEditor.getModel().getValue())
+function checkSolution() {
+    let userSolution = window.myEditor.getModel().getValue()
+    let taskId = document.getElementsByName('task_id')[0].value
+    console.log(value, taskId)
+
+    apiRequest(`/webapi/tasks/${taskId}/check-solution`, 'POST', {solution: userSolution})
+        .then(response => handleResponse(response))
+}
+
+async function handleResponse(response) {
+    switch (response.status) {
+        case 200:
+            document.querySelector('.error-solution-message').innerHTML = 'Задание успешно решено! <a href="/tasks" class="button" style="color: white">Обратно к списку заданий</a>'
+            document.querySelector('.checkSolution').remove()
+            document.querySelector('.task-page__results').style.visibility = 'hidden'
+            break;
+        case 422:
+            renderBusinessLogicException(await response.json());
+            break;
+        case 400:
+            renderErrorSolution(await response.json());
+            break;
+        case 401:
+            window.location.href = '/login'
+        case 500:
+            break;
+    }
+}
+
+/**
+ * @param data
+ * @param data.solution
+ * @param data.userSolution
+ */
+function renderErrorSolution(data) {
+    document.querySelector('.task-solution-result-title').innerHTML = ''
+    document.querySelector('.task-solution-result-content').innerHTML = ''
+    document.querySelector('.js-editor-container').classList.add('error-solution')
+    document.querySelector('.task-solution-result-title').innerHTML = "Результат запроса отличается от ожидаемого:"
+    createTableDiffTemplate()
+    fillSolutionTable(data.userSolution, document.querySelector('.userSolution'));
+    fillSolutionTable(data.solution, document.querySelector('.taskSolution'));
+}
+
+function createTableDiffTemplate() {
+    let template = document.querySelector('.task-page__results');
+    console.log(template)
+}
+
+function fillSolutionTable(solution, tableRoot) {
+    let resultContainer = tableRoot.querySelector('.table-results__table');
+    resultContainer.innerHTML = '';
+    for (let i = 0; i < solution.length; i++) {
+        if (i === 0) {
+            let head = document.createElement('tr')
+            head.classList.add('table-results__row');
+            for (const [key, value] of Object.entries(solution[i])) {
+                let headCell = document.createElement('th')
+                headCell.classList.add('table-results__item')
+                headCell.innerHTML = key;
+                head.appendChild(headCell)
+                resultContainer.appendChild(head)
+            }
+        }
+
+        let resultRow = document.createElement('tr')
+        resultRow.classList.add('table-results__row')
+        for (const [key, value] of Object.entries(solution[i])) {
+            let resultCell = document.createElement('td')
+            resultCell.classList.add('table-results__item')
+            resultCell.innerHTML = value;
+            resultRow.appendChild(resultCell)
+            resultContainer.appendChild(resultRow)
+        }
+    }
+}
+
+function renderBusinessLogicException(data) {
+    document.querySelector('.task-solution-result-title').innerHTML = ''
+    document.querySelector('.task-solution-result-content').innerHTML = ''
+    document.querySelector('.js-editor-container').classList.add('error-solution')
+    document.querySelector('.task-solution-result-title').innerHTML = "Запрос вернулся с ошибокой:"
+    document.querySelector('.task-solution-result-content').innerHTML = data.message
+}
+
+async function apiRequest(url, method, data) {
+    return await fetch(url, {
+        method: method,
+        mode: "cors",
+        cache: "no-cache",
+        credentials: "same-origin",
+        headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json",
+        },
+        redirect: "follow",
+        body: JSON.stringify(data)
+    })
+}

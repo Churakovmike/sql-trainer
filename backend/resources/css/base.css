@@ -322,21 +322,6 @@ ul > li {
     display: inline-block;
     font-size: 0.8em;
 }
-.button {
-    background-color: grey;
-    border: none;
-    color: white;
-    text-align: center;
-    text-decoration: none;
-    display: inline-block;
-    font-size: 16px;
-    margin: 4px 2px;
-    border-radius: 2pt;
-    cursor: pointer;
-}
-.btn-normal {
-    padding: 10px 20px;
-}
 .reset-password-link {
     color: grey;
     padding: 10px;
