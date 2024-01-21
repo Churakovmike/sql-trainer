@@ -16,9 +16,9 @@
                         <a href="{{ \App\Shared\Urls\UrlGenerator::generateUrlToArticle($article->id) }}" class="article-card-link">
                         <div class="article-card-title">{{ $article->title }}</div>
                         <div class="article-card-description">{{ $article->description }}</div>
-                        <div class="article-card-content">
-                            <div>{{ mb_strimwidth($article->content, 0, 255, '...') }}</div>
-                        </div>
+{{--                        <div class="article-card-content">--}}
+{{--                            <div>{{ mb_strimwidth($article->content, 0, 255, '...') }}</div>--}}
+{{--                        </div>--}}
                         </a>
                         <div class="article-card-content-stat">
                             <div class="article-views">SVG {{ $article->views_count }}</div>
