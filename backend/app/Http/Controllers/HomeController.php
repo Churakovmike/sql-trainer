@@ -18,28 +18,6 @@ class HomeController extends Controller
         return view('home.index');
     }
 
-    public function tasks(Request $request, TaskService $taskService): Renderable
-    {
-        $userId = $this->getAuthUserId();
-
-        return view('v2.task-list', [
-            'tasks' => $taskService->getAllWithPaginationWithUser($userId),
-        ]);
-    }
-
-    public function showTask(int $id, Request $request, TaskService $taskService): Renderable|RedirectResponse
-    {
-        $task = $taskService->getById($id);
-
-        if (is_null($task)) {
-            return redirect()->back();
-        }
-
-        return view('home.task', [
-            'task' => $task,
-        ]);
-    }
-
     public function termsOfUser(): Renderable
     {
         return view('home.terms-of-user');

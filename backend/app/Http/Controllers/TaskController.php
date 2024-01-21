@@ -7,6 +7,9 @@ use App\Http\Resources\Tasks\TaskSolutionsDiff;
 use App\Services\Tasks\TaskService;
 use App\Services\Tasks\TaskSolutionService;
 use App\Services\Users\UserTasksService;
+use Illuminate\Contracts\Support\Renderable;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Log;
 
@@ -17,6 +20,28 @@ class TaskController extends Controller
         private readonly TaskSolutionService $taskSolutionService,
         private readonly UserTasksService $userTasksService
     ) {
+    }
+
+    public function tasks(Request $request, TaskService $taskService): Renderable
+    {
+        $userId = $this->getAuthUserId();
+
+        return view('v2.task-list', [
+            'tasks' => $taskService->getAllWithPaginationWithUser($userId),
+        ]);
+    }
+
+    public function showTask(int $id, Request $request, TaskService $taskService): Renderable|RedirectResponse
+    {
+        $task = $taskService->getById($id);
+
+        if (is_null($task)) {
+            return redirect()->back();
+        }
+
+        return view('v2.tasks.view', [
+            'task' => $task,
+        ]);
     }
 
     public function index()
@@ -55,7 +80,7 @@ class TaskController extends Controller
         $solutionCmp = md5(serialize($solution));
         if (strcmp($userSolutionCmp, $solutionCmp) === 0) {
             $this->userTasksService->addSuccessfulSolution($userId, $task->id);
-            return response()->json();
+            return response()->json(new TaskSolutionsDiff($userSolution, $solution));
         }
 
         $this->userTasksService->addTaskSolutionTry($userId, $task->id);

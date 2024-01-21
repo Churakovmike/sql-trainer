@@ -15,8 +15,9 @@
     font-size: 0.9em;
 }
 .js-editor-container {
-    min-height: 20%;
+    min-height: 200px;
     height: 200px;
+    max-height: 200px;
     /*box-shadow: 0 2px 2px 0 rgb(33 33 33 / 10%);*/
     border-radius: 10px;
     transition: box-shadow .2s ease-in-out;
@@ -25,9 +26,17 @@
     padding: 2px;
     margin-bottom: 15px;
 }
+
 .error-solution {
     border: 2px solid #eb4b4b;
     box-shadow: none;
+}
+.success-solution {
+    border: 2px solid green;
+    box-shadow: none;
+}
+.warning-solution {
+    /*оранжевую рамочку если на дифф выпали*/
 }
 .check-solution {
     display: flex;
@@ -37,8 +46,8 @@
 .check-solution-result {
     display: flex;
     flex-direction: column;
-    min-height: 200px;
-    height: 400px;
+    min-height: 400px;
+    /*height: 400px;*/
 }
 .task-delimiter {
     height: 1px;
@@ -48,11 +57,19 @@
 .solution-diff-container {
     display: flex;
     flex-direction: row;
-    justify-content: space-between;
+    justify-content: space-around;
 
 }
 .solution-diff-item {
-
+    display: flex;
+    flex-direction: column;
+    /*justify-content: center;*/
+    text-align: center;
+    align-content: center;
+}
+.table-results__wrapper {
+    display: flex;
+    justify-content: center;
 }
 .table-results__table, .table-results__item, .table-results__item {
     border: 1px solid black;
@@ -81,11 +98,20 @@
 .table-results__table tbody tr:nth-of-type(even) {
     background-color: #f3f3f3;
 }
-
 .table-results__table tbody tr:last-of-type {
     border-bottom: 2px solid grey;
 }
 .table-results__table tbody tr.active-row {
     font-weight: bold;
     color: grey;
+}
+.hidden-template {
+    visibility: hidden;
+}
+.success-complete {
+    border: 1px solid green;
+    border-radius: 8px;
+    background-color: green;
+    color: white;
+    padding: 5px;
 }

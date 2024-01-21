@@ -19,9 +19,6 @@
                 <div class="task-solution-description">
                 <p>{!! $task->description !!}</p>
                 </div>
-                {{--            <div class="invalid-solution error-solution-message">Введите запрос</div>--}}
-                {{--            <button class="button checkSolution"> Проверить</button>--}}
-
                 <div id="task-container" class="js-editor-container" style=""></div>
                 <div class="check-solution">
                     <input type="hidden" name="task_id" value="{{ $task->id }}">
@@ -29,23 +26,17 @@
                 </div>
                 <div class="task-delimiter"></div>
                 <div class="check-solution-result">
-                    <div><p>Результат запроса</p></div>
-                    <div class="">
-                        <div class="task-solution-result-title"></div>
-                        <div class="task-solution-result-content">
-                            <div>
-                                {{--            @include('v2.tasks._partials.solution-table')--}}
-                                @include('v2.tasks._partials.solution-table-test')
-                            </div>
-                        </div>
+                    <div><p>Информация о запросе:</p></div>
+                    <div>
+                        <div class="task-solution-result-title">...</div>
+                        <div class="task-solution-result-content">...</div>
                     </div>
                 </div>
-
+                <div>
+                    @include('v2.tasks._partials.solution-table-test')
+                </div>
 
             </div>
-
-
-
         </div>
 
         <div class="side-bar right-sidebar">

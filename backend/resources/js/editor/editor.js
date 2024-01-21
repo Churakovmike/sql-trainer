@@ -13,7 +13,7 @@ import data from "bootstrap/js/src/dom/data.js";
 // };
 
 window.MonacoEnvironment = {
-    //последний рабочий варинат
+    //последний рабочий вариант
     // getWorkerUrl: function (workerId, label) {
     //     return `data:text/javascript;charset=utf-8,${encodeURIComponent(`
     //                   self.MonacoEnvironment = {
@@ -47,6 +47,11 @@ function createDependencyProposals(range) {
         {
             label: 'FROM',
             insertText: 'FROM ',
+            range: range
+        },
+        {
+            label: 'count',
+            insertText: 'count()',
             range: range
         },
     ];
@@ -106,6 +111,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
 function checkSolution() {
     let userSolution = window.myEditor.getModel().getValue()
+    if (userSolution.length < 1) {
+        console.log('ничего не далеаем')
+        document.querySelector('.js-editor-container').classList.add('error-solution')
+        return;
+    }
     let taskId = document.getElementsByName('task_id')[0].value
     console.log(value, taskId)
 
@@ -116,9 +126,7 @@ function checkSolution() {
 async function handleResponse(response) {
     switch (response.status) {
         case 200:
-            document.querySelector('.error-solution-message').innerHTML = 'Задание успешно решено! <a href="/tasks" class="button" style="color: white">Обратно к списку заданий</a>'
-            document.querySelector('.checkSolution').remove()
-            document.querySelector('.task-page__results').style.visibility = 'hidden'
+            renderSuccessSolution(await response.json())
             break;
         case 422:
             renderBusinessLogicException(await response.json());
@@ -138,19 +146,48 @@ async function handleResponse(response) {
  * @param data.solution
  * @param data.userSolution
  */
+function renderSuccessSolution(data) {
+    //SELECT count(1) as products_count FROM products;
+    document.querySelector('.task-solution-result-title').innerHTML = ''
+    document.querySelector('.task-solution-result-content').innerHTML = ''
+    document.querySelector('.js-editor-container').classList.remove('error-solution')
+    document.querySelector('.js-editor-container').classList.add('success-solution')
+    document.querySelector('.check-solution-btn').classList.add('btn-success');
+    document.querySelector('.task-solution-result-title').innerHTML = 'Хорошая работа! Задание выполнено!'
+    document.querySelector('.task-solution-result-title').classList.add('success-complete');
+
+    let templateRoot = document.querySelector('.solution-diff-container');
+    let template = templateRoot.cloneNode(true)
+    template.classList.remove('hidden-template')
+    fillSolutionTable(data.userSolution, template.querySelector('.userSolution'));
+    fillSolutionTable(data.solution, template.querySelector('.taskSolution'));
+    document.querySelector('.task-solution-result-content').appendChild(template)
+
+    document.querySelector('.check-solution-btn').textContent = 'К заданиям';
+    document.querySelector('.check-solution-btn').removeEventListener('click', checkSolution);
+    document.querySelector('.check-solution-btn').addEventListener('click', goToTask)
+}
+
+function goToTask() {
+    window.location.href = '/tasks'
+}
+
+/**
+ * @param data
+ * @param data.solution
+ * @param data.userSolution
+ */
 function renderErrorSolution(data) {
     document.querySelector('.task-solution-result-title').innerHTML = ''
     document.querySelector('.task-solution-result-content').innerHTML = ''
     document.querySelector('.js-editor-container').classList.add('error-solution')
     document.querySelector('.task-solution-result-title').innerHTML = "Результат запроса отличается от ожидаемого:"
-    createTableDiffTemplate()
-    fillSolutionTable(data.userSolution, document.querySelector('.userSolution'));
-    fillSolutionTable(data.solution, document.querySelector('.taskSolution'));
-}
-
-function createTableDiffTemplate() {
-    let template = document.querySelector('.task-page__results');
-    console.log(template)
+    let templateRoot = document.querySelector('.solution-diff-container');
+    let template = templateRoot.cloneNode(true)
+    template.classList.remove('hidden-template')
+    fillSolutionTable(data.userSolution, template.querySelector('.userSolution'));
+    fillSolutionTable(data.solution, template.querySelector('.taskSolution'));
+    document.querySelector('.task-solution-result-content').appendChild(template)
 }
 
 function fillSolutionTable(solution, tableRoot) {

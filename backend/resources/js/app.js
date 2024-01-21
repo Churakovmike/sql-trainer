@@ -42,3 +42,5 @@ app.mount('#app');
 import Flow from "./flow/Flow.vue";
 const flow = createApp(Flow)
 flow.mount('#flow-app')
+console.log('Привет! Спасибо что зашли к нам на сайт! Надеюсь он вам понравился! Если нашли ошибки - внизу сайта есть страничка где можно о них сообщить :)')
+
