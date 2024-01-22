@@ -105,19 +105,16 @@ document.addEventListener("DOMContentLoaded", () => {
         wordWrap: 'on',
     });
     document.querySelector('.check-solution-btn').addEventListener('click', checkSolution)
-    console.log(myEditor.getModel().getValue())
 
 });
 
 function checkSolution() {
     let userSolution = window.myEditor.getModel().getValue()
     if (userSolution.length < 1) {
-        console.log('ничего не далеаем')
         document.querySelector('.js-editor-container').classList.add('error-solution')
         return;
     }
     let taskId = document.getElementsByName('task_id')[0].value
-    console.log(value, taskId)
 
     apiRequest(`/webapi/tasks/${taskId}/check-solution`, 'POST', {solution: userSolution})
         .then(response => handleResponse(response))
@@ -147,7 +144,6 @@ async function handleResponse(response) {
  * @param data.userSolution
  */
 function renderSuccessSolution(data) {
-    //SELECT count(1) as products_count FROM products;
     document.querySelector('.task-solution-result-title').innerHTML = ''
     document.querySelector('.task-solution-result-content').innerHTML = ''
     document.querySelector('.js-editor-container').classList.remove('error-solution')

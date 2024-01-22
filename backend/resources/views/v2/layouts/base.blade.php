@@ -6,9 +6,7 @@
     <title>SQL trainer</title>
     @vite('resources/css/app.css')
 </head>
-
-<body class="">
-
+<body>
 <div class="header">
     <div class="header-logo">
         <div class="header-logo-container">
@@ -16,17 +14,16 @@
         </div>
     </div>
     <div class="header-links">
-        <div class="header-links-item active"><a href="{{ route('tasks.index') }}" class="menu-link">Задания</a></div>
-        <div class="header-links-item"><a href="{{ route('articles.index') }}" class="menu-link">Статьи</a></div>
-        <div class="header-links-item"><a href="#" class="menu-link">Новости</a></div>
-        <div class="header-links-item"><a href="#" class="menu-link">Тесты</a></div>
-        <div class="header-links-item"><a href="#" class="menu-link">Справочник</a></div>
-        <div class="header-links-item"><a href="#" class="menu-link">О проекте</a></div>
+        @foreach(\App\Shared\View\Links\HeaderLinks::getHeaderLinks() as $linkItem)
+            <div class="header-links-item @if($linkItem['isActive']) active @endif"><a
+                    href="{{ route($linkItem['route']) }}" class="menu-link">{{ $linkItem['label'] }}</a></div>
+        @endforeach
     </div>
     <div class="header-auth">
         @auth()
             <div class="header-links-item"><a href="/profile" class="menu-link auth-link">Профиль</a></div>
-            <div class="header-links-item"><a href="{{ route('logout') }}" class="menu-link auth-link" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">Выход</a></div>
+            <div class="header-links-item"><a href="{{ route('logout') }}" class="menu-link auth-link" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">Выход</a>
+            </div>
             <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
                 @csrf
             </form>
@@ -35,7 +32,6 @@
             <div class="header-links-item"><a href="/login" class="menu-link auth-link">Вход</a></div>
             <div class="header-links-item"><a href="/register" class="menu-link auth-link">Регистрация</a></div>
         @endguest
-
     </div>
 </div>
 

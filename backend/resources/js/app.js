@@ -37,10 +37,14 @@ app.component('example-component', ExampleComponent);
  * scaffolding. Otherwise, you will need to add an element yourself.
  */
 
-app.mount('#app');
+
+if (document.querySelector('#app')) {
+    app.mount('#app');
+}
 
 import Flow from "./flow/Flow.vue";
 const flow = createApp(Flow)
-flow.mount('#flow-app')
+if (document.querySelector('#flow-app')) {
+    flow.mount('#flow-app')
+}
 console.log('Привет! Спасибо что зашли к нам на сайт! Надеюсь он вам понравился! Если нашли ошибки - внизу сайта есть страничка где можно о них сообщить :)')
-

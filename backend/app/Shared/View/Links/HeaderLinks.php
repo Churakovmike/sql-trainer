@@ -1,0 +1,55 @@
+<?php
+
+namespace App\Shared\View\Links;
+
+class HeaderLinks
+{
+    public const LINKS = [
+        [
+            'to' => '/tasks',
+            'names' => ['tasks.index', 'tasks.view'],
+            'route' => 'tasks.index',
+            'label' => 'Задания',
+        ],
+        [
+            'to' => '/articles',
+            'names' => ['articles.index', 'articles.show'],
+            'route' => 'articles.index',
+            'label' => 'Статьи',
+        ],
+        [
+            'to' => '/',
+            'names' => ['tests'],
+            'route' => 'home',
+            'label' => 'Тесты',
+        ],
+        [
+            'to' => '/',
+            'names' => ['dictionary'],
+            'route' => 'home',
+            'label' => 'Справочник',
+        ],
+        [
+            'to' => '/',
+            'names' => ['about'],
+            'route' => 'home',
+            'label' => 'О проекте',
+        ],
+    ];
+
+    public static function getHeaderLinks(): array
+    {
+        $currentRouteName = request()->route()->getName();
+        $links = [];
+        foreach (self::LINKS as $link) {
+            $links[] = [
+                'to' => $link['to'],
+                'isActive' => in_array($currentRouteName, $link['names']),
+                'route' => $link['route'],
+                'label' => $link['label'],
+            ];
+        }
+
+        return $links;
+    }
+}

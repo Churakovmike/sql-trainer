@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Route;
 // web часть
 Route::get('/', [HomeController::class, 'index']);
 Route::get('/tasks', [TaskController::class, 'tasks'])->name('tasks.index');
-Route::get('/tasks/{id}', [TaskController::class, 'showTask']);
+Route::get('/tasks/{id}', [TaskController::class, 'showTask'])->name('tasks.view');
 \Illuminate\Support\Facades\Auth::routes();
 Route::get('/profile', [\App\Http\Controllers\v2\ProfileController::class, 'index']);
 
@@ -18,7 +18,6 @@ Route::get('/articles', [\App\Http\Controllers\v2\ArticleController::class, 'ind
 Route::get('/articles/{id}', [\App\Http\Controllers\v2\ArticleController::class, 'view'])->name('articles.show');
 
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
-Route::get('/home/v2', [\App\Http\Controllers\v2\HomeController::class, 'index'])->name('home');
 Route::get('/terms/user', [HomeController::class, 'termsOfUser']);
 Route::get('/terms/cookie', [HomeController::class, 'termsOfCookie']);
 
