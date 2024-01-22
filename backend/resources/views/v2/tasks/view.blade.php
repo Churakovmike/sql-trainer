@@ -19,10 +19,20 @@
                 <div class="task-solution-description">
                 <p>{!! $task->description !!}</p>
                 </div>
-                <div id="task-container" class="js-editor-container" style=""></div>
+                @auth()
+                    <div id="task-container" class="js-editor-container" style=""></div>
+                @else
+                    <div class="editor-example" style="background-image: url('/image/editor-example.png')">
+                        <div class="editor-example-banner">
+                            <p>&nbsp;</p>
+                            <p>Для решения заданий пожалуйста</p>
+                            <p><a href="/register" class="editor-example-link">зарегистрируйтесь</a> или <a href="/login" class="editor-example-link">войдите</a></p>
+                        </div>
+                    </div>
+                @endauth
                 <div class="check-solution">
                     <input type="hidden" name="task_id" value="{{ $task->id }}">
-                    <button class="button btn-normal check-solution-btn">Отправить</button>
+                    <button class="button btn-normal @auth() check-solution-btn @endauth">Отправить</button>
                 </div>
                 <div class="task-delimiter"></div>
                 <div class="check-solution-result">
@@ -63,5 +73,7 @@
             @endfor
         </div>
     </div>
-@vite('resources/js/editor/editor.js')
+@auth()
+    @vite('resources/js/editor/editor.js')
+@endauth
 @endsection
