@@ -10,7 +10,7 @@
 <div class="header">
     <div class="header-logo">
         <div class="header-logo-container">
-            <a href="#" class="logo-link menu-link"><img class="logo" src="/image/svg.svg"></a>
+            <a href="/" class="logo-link menu-link"><img class="logo" src="/image/svg.svg"></a>
         </div>
     </div>
     <div class="header-links">

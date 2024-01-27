@@ -15,7 +15,7 @@ class HomeController extends Controller
 
     public function index(Request $request): Renderable
     {
-        return view('home.index');
+        return view('v2.home.index');
     }
 
     public function termsOfUser(): Renderable

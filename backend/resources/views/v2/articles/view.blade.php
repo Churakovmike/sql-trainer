@@ -1,6 +1,5 @@
 <?php /** @var \App\Models\Article $article */ ?>
 @extends('v2.layouts.base')
-@php($text = str_repeat('Тут пачка отформатированного текста.', 20))
 
 @section('content')
     <div class="content">

@@ -1,0 +1,103 @@
+.landing-container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+.landing-block {
+    display: inline-flex;
+    width: 100%;
+    margin: 3% auto 3%;
+    font-family: "font700", "Arial", serif;
+    font-size: 1.2em;
+}
+.landing-block-text {
+    display: flex;
+    justify-content: center;
+    width: 60%;
+    margin: auto;
+    flex-direction: column;
+    padding: 2%;
+}
+.landing-block-main {
+    display: flex;
+    justify-content: center;
+    width: 80%;
+    margin: auto;
+    flex-direction: column;
+    padding: 2%;
+    padding-top: 0;
+    height: 100%;
+}
+.landing-block-text-content {
+
+}
+.landing-block__task-descriptions {
+    display: flex;
+    flex-direction: column;
+    margin: auto;
+    flex: 1;
+}
+.landing-block__main {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    height: 100%;
+}
+.landing-block-title {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.landing-block-content {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+.landing-block-main-content {
+    display: flex;
+    flex-direction: row;
+}
+.block-grey {
+    background: radial-gradient(circle, rgb(247 245 246) 0%, rgb(179 179 179) 100%);;
+}
+.landing-inner-title {
+    font-size: 1em;
+    font-weight: bold;
+}
+.landing-what-learn {
+    padding: 5px;
+}
+.middle-h2 {
+    font-size: 1.2em;
+}
+.middle-h2-in-pretty {
+    font-size: 0.8em;
+    text-align: center;
+}
+.landing-main-block-title {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-size: 0.8em;
+}
+.landing-block-to-register {
+    padding-left: 3%;
+    padding-top: 1%;
+    /*border: 2px solid grey;*/
+    border-radius: 5px;
+    background-color: #eaeaea;
+    box-shadow: 2px 6px 6px 0 rgb(33 33 33 / 10%);
+    justify-content: center;
+    align-items: center;
+}
+.landing-block-to-register-left {
+    padding: 3%;
+    word-wrap: break-word;
+}
+.landing-what-learn-q {
+    font-size: 0.9em;
+}
+.landing-inner-text {
+    font-size: 0.9em;
+}

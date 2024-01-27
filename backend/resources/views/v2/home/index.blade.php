@@ -1,0 +1,96 @@
+@extends('v2.layouts.base')
+
+@section('content')
+    <div class="content">
+        <div class="landing-container">
+
+
+            <div class="landing-block">
+                <div class="landing-block-main pretty-container">
+                    <div class="landing-main-block-title">
+                        <h1>Бесплатный SQL тренажер</h1>
+                    </div>
+
+                    <div class="landing-block-main-content">
+                        <div class="landing-block__main landing-block-to-register-left">
+                            <div class="landing-what-learn-q">
+                                <p class="landing-inner-title">&#8250; Кому подойдет:</p>
+                                <p>Программистам, аналитикам, QA-специалистам любого уровня, а также тем кто может быть не знаком с SQL.</p>
+                            </div>
+                            <div class="landing-what-learn-q">
+                                <p class="landing-inner-title">&#8250; Чему научим:</p>
+                                <p>Составлять запросы разного уровня сложности.</p>
+                            </div>
+                        </div>
+                        <div class="landing-block__main landing-block-to-register">
+                            <div class="" style="">
+                                <p class="landing-inner-title">После регистрации вас ждет:</p>
+                                <p>&#8250; Большое количество заданий</p>
+                                <p>&#8250; Редактор с подсказками</p>
+                                <p>&#8250; Отслеживание прогресса</p>
+                            </div>
+                            <div class="" style="">
+                                <a href="/register" class="button btn-normal">Регистрация</a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+
+            <div class="landing-block block-grey">
+                <div class="landing-block-text ">
+                    <div class="landing-block-title middle-h2">
+                        <h2>Чему вы научитесь</h2>
+                    </div>
+                    <div class="landing-block-content">
+                        <div class="landing-block__task-descriptions">
+                            <div class="landing-what-learn">
+                                <p class="landing-inner-title">&#10003; Написание основных SQL запросов</p>
+                                <p>Познакомитесь с возможностями языка. Тренажер поможет применить знания на практике.</p>
+                            </div>
+                            <div class="landing-what-learn">
+                                <p class="landing-inner-title">&#10003; Написание основных SQL запросов</p>
+                                <p>Познакомитесь с возможностями языка. Тренажер поможет применить знания на практике.</p>
+                            </div>
+                        </div>
+                        <div class="landing-block__task-descriptions">
+                            <div class="landing-what-learn">
+                                <p class="landing-inner-title">&#10003; Написание основных SQL запросов</p>
+                                <p>Познакомитесь с возможностями языка. Тренажер поможет применить знания на практике.</p>
+                            </div>
+                            <div class="landing-what-learn">
+                                <p class="landing-inner-title">&#10003; Написание основных SQL запросов</p>
+                                <p>Познакомитесь с возможностями языка. Тренажер поможет применить знания на практике.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="landing-block">
+                <div class="landing-block-text pretty-container">
+                    <div class="landing-block-title middle-h2-in-pretty">
+                        <h2>Освойте написание SQL запросов с нуля или подготовьтесь к собеседованию</h2>
+                    </div>
+                    <div class="landing-block-content">
+                        <div class="landing-block__task-descriptions">
+                            <div><p class="landing-inner-text">&#8594;	Онлайн редактор с подсказками</p></div>
+                            <div><p class="landing-inner-text">&#8594;	Возможность выгрузки структуры таблиц</p></div>
+                            <div><p class="landing-inner-text">&#8594;	Задачи разделенные по сложности</p></div>
+                        </div>
+                        <div class="landing-block__task-descriptions">
+                            <div><p class="landing-inner-text">&#8594;	Сохранение прогресса решения задач</p></div>
+                            <div><p class="landing-inner-text">&#8594;	Реальные задачи с собеседований</p></div>
+                            <div><p class="landing-inner-text">&#8594;	Постоянное обновление предлагаемых задач</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+        </div>
+    </div>
+@endsection
