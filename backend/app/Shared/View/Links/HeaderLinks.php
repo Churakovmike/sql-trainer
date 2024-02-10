@@ -39,7 +39,10 @@ class HeaderLinks
 
     public static function getHeaderLinks(): array
     {
-        $currentRouteName = request()->route()->getName();
+        $currentRouteName = '';
+        if (request()->route()) {
+            $currentRouteName = request()->route()->getName();
+        }
         $links = [];
         foreach (self::LINKS as $link) {
             $links[] = [

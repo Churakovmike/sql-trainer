@@ -11,5 +11,6 @@
 @import "components/breadcrmnbs.css";
 @import "components/buttons.css";
 @import "components/editor.css";
+@import "components/text-styles.css";
 @import "tasks/task-solution.css";
 @import "pages/landings/index.css";

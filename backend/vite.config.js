@@ -15,6 +15,7 @@ export default defineConfig({
             input: [
                 'resources/css/app.css',
                 'resources/css/tasks/task-editor.css',
+                'resources/css/profile/index.css',
                 'resources/js/app.js',
                 'resources/js/tasks/index.js',
                 'resources/js/editor/editor.js',

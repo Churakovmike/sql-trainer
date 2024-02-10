@@ -12,7 +12,6 @@ Route::get('/', [HomeController::class, 'index']);
 Route::get('/tasks', [TaskController::class, 'tasks'])->name('tasks.index');
 Route::get('/tasks/{id}', [TaskController::class, 'showTask'])->name('tasks.view');
 \Illuminate\Support\Facades\Auth::routes();
-Route::get('/profile', [\App\Http\Controllers\v2\ProfileController::class, 'index']);
 
 Route::get('/articles', [\App\Http\Controllers\v2\ArticleController::class, 'index'])->name('articles.index');
 Route::get('/articles/{id}', [\App\Http\Controllers\v2\ArticleController::class, 'view'])->name('articles.show');
@@ -20,6 +19,14 @@ Route::get('/articles/{id}', [\App\Http\Controllers\v2\ArticleController::class,
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 Route::get('/terms/user', [HomeController::class, 'termsOfUser']);
 Route::get('/terms/cookie', [HomeController::class, 'termsOfCookie']);
+
+
+//работа с профилем пользователя
+Route::group(['middleware' => ['auth', 'throttle:60,1']], function () {
+    Route::get('/profile', [\App\Http\Controllers\v2\ProfileController::class, 'index']);
+    Route::any('/profile/subscriptions', [\App\Http\Controllers\v2\ProfileController::class, 'subscriptions']);
+    Route::any('/profile/achievements', [\App\Http\Controllers\v2\ProfileController::class, 'achievements']);
+});
 
 // api для клиентской части
 Route::group(['prefix' => '/webapi', 'middleware' => ['auth', 'throttle:10,1']], function () {
@@ -33,10 +40,6 @@ Route::group(['prefix' => '/webapi', 'middleware' => ['auth', 'throttle:10,1']],
 
 //действия пользователя с заданиями
     Route::post('/tasks/{id}/check-solution', [TaskController::class, 'checkSolution']);
-
-//работа с профилем пользователя
-    Route::post('/profile/settings');
-    Route::get('/profile'); //должен быть доступен только самому пользователю
 });
 
 //роуты админки

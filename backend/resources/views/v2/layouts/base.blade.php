@@ -6,6 +6,7 @@
     <title>SQL trainer</title>
     <link rel="canonical" href="/">
     @vite('resources/css/app.css')
+    @yield('css')
 </head>
 <body>
 <div class="header">
