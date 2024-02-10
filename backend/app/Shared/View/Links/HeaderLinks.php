@@ -20,19 +20,19 @@ class HeaderLinks
         [
             'to' => '/',
             'names' => ['tests'],
-            'route' => 'home',
+            'route' => 'tests',
             'label' => 'Тесты',
         ],
         [
             'to' => '/',
-            'names' => ['dictionary'],
-            'route' => 'home',
+            'names' => ['handbook'],
+            'route' => 'handbook',
             'label' => 'Справочник',
         ],
         [
             'to' => '/',
             'names' => ['about'],
-            'route' => 'home',
+            'route' => 'about',
             'label' => 'О проекте',
         ],
     ];

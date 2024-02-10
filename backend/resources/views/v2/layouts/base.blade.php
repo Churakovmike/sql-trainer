@@ -42,28 +42,15 @@
 <div class="footer">
     <div class="footer-row">
         <div class="footer-column">
-            <div class="footer-link-container"><a class="footer-links" href="#">Пользовательское соглашение</a></div>
-            <div class="footer-link-container"><a class="footer-links" href="#">Собираемые куки</a></div>
-            <div class="footer-link-container"><a class="footer-links" href="#">Инструкция по использованию</a></div>
-            <div class="footer-link-container"><a class="footer-links" href="#">Контактная информация</a></div>
-            <div class="footer-link-container"><a class="footer-links" href="#">О проекте</a></div>
+            <div class="footer-link-container"><a class="footer-links" href="/pages/policy">Политика конфеденциальности</a></div>
         </div>
         <div class="footer-column">
-            <div class="footer-link-container"><a class="footer-links" href="#">Пользовательское соглашение</a></div>
-            <div class="footer-link-container"><a class="footer-links" href="#">Собираемые куки</a></div>
-            <div class="footer-link-container"><a class="footer-links" href="#">Инструкция по использованию</a></div>
-            <div class="footer-link-container"><a class="footer-links" href="#">Контактная информация</a></div>
-            <div class="footer-link-container"><a class="footer-links" href="#">О проекте</a></div>
-            <div class="footer-link-container"><a class="footer-links" href="#">О проекте</a></div>
+            <div class="footer-link-container"><a class="footer-links" href="#"></a></div>
         </div>
         <div class="footer-column">
-            <div class="footer-link-container"><a class="footer-links" href="#">Пользовательское соглашение</a></div>
-            <div class="footer-link-container"><a class="footer-links" href="#">Собираемые куки</a></div>
-            <div class="footer-link-container"><a class="footer-links" href="#">Контактная информация</a></div>
-            <div class="footer-link-container"><a class="footer-links" href="#">О проекте</a></div>
+            <div class="footer-link-container"><a class="footer-links" href="/pages/terms">Пользовательское соглашение</a></div>
         </div>
     </div>
-    <div class="footer-row"></div>
     <div class="footer-row site-footer">
         <span class="footer-text">SQL-TRAINER 2024</span>
     </div>

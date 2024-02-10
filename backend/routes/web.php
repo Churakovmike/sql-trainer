@@ -8,7 +8,7 @@ use App\Http\Controllers\TaskController;
 use Illuminate\Support\Facades\Route;
 
 // web часть
-Route::get('/', [HomeController::class, 'index']);
+Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/tasks', [TaskController::class, 'tasks'])->name('tasks.index');
 Route::get('/tasks/{id}', [TaskController::class, 'showTask'])->name('tasks.view');
 \Illuminate\Support\Facades\Auth::routes();
@@ -16,16 +16,18 @@ Route::get('/tasks/{id}', [TaskController::class, 'showTask'])->name('tasks.view
 Route::get('/articles', [\App\Http\Controllers\v2\ArticleController::class, 'index'])->name('articles.index');
 Route::get('/articles/{id}', [\App\Http\Controllers\v2\ArticleController::class, 'view'])->name('articles.show');
 
-Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
-Route::get('/terms/user', [HomeController::class, 'termsOfUser']);
-Route::get('/terms/cookie', [HomeController::class, 'termsOfCookie']);
-
+Route::get('/tests', [\App\Http\Controllers\v2\TestController::class, 'index'])->name('tests');
+Route::get('/handbook', [\App\Http\Controllers\v2\HandbookController::class, 'index'])->name('handbook');
 
 //работа с профилем пользователя
 Route::group(['middleware' => ['auth', 'throttle:60,1']], function () {
     Route::get('/profile', [\App\Http\Controllers\v2\ProfileController::class, 'index']);
     Route::any('/profile/subscriptions', [\App\Http\Controllers\v2\ProfileController::class, 'subscriptions']);
     Route::any('/profile/achievements', [\App\Http\Controllers\v2\ProfileController::class, 'achievements']);
+
+    Route::get('pages/terms', [\App\Http\Controllers\v2\PageController::class, 'terms'])->name('terms');
+    Route::get('pages/about', [\App\Http\Controllers\v2\PageController::class, 'about'])->name('about');
+    Route::get('pages/policy', [\App\Http\Controllers\v2\PageController::class, 'policy'])->name('policy');
 });
 
 // api для клиентской части

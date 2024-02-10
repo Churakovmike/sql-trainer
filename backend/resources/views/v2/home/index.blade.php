@@ -30,7 +30,9 @@
                                 <p>&#8250; Отслеживание прогресса</p>
                             </div>
                             <div class="" style="">
+                                @guest()
                                 <a href="/register" class="button btn-normal">Регистрация</a>
+                                @endguest
                             </div>
                         </div>
                     </div>
