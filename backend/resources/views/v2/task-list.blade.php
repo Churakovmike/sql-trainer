@@ -6,9 +6,8 @@
     <div class="side-bar left-sidebar"></div>
     <div class="main-container">
         <div class="breadcrumbs">
-            <a class="breadcrumb-link" href="#">Главная</a> &nbsp;/&nbsp;
-            <a class="breadcrumb-link" href="#">Список заданий</a> &nbsp;/&nbsp;
-            <a class="breadcrumb-link" href="#">Задание №1</a>
+            <a class="breadcrumb-link" href="/">Главная</a> &nbsp;/&nbsp;
+            <a class="breadcrumb-link" href="/tasks">Список заданий</a>
         </div>
         <div class="main-container-header"><h1>Список заданий</h1></div>
         <div class="task-list">

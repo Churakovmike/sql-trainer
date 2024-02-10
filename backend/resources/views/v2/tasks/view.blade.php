@@ -7,9 +7,9 @@
 
         <div class="main-container">
             <div class="breadcrumbs">
-                <a class="breadcrumb-link" href="#">Главная</a> &nbsp;/&nbsp;
-                <a class="breadcrumb-link" href="#">Список заданий</a> &nbsp;/&nbsp;
-                <a class="breadcrumb-link" href="#">Задание №1</a>
+                <a class="breadcrumb-link" href="/">Главная</a> &nbsp;/&nbsp;
+                <a class="breadcrumb-link" href="/tasks">Список заданий</a> &nbsp;/&nbsp;
+                <a class="breadcrumb-link" href="#">Задание #{{ $task->id }} </a>
             </div>
 
             <div class="pretty-container task-solution-container">

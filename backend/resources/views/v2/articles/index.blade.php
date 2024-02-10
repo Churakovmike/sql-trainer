@@ -6,6 +6,10 @@
         <div class="side-bar left-sidebar"></div>
 
         <div class="main-container">
+            <div class="breadcrumbs">
+                <a class="breadcrumb-link" href="/">Главная</a> &nbsp;/&nbsp;
+                <a class="breadcrumb-link" href="/articles">Статьи</a>
+            </div>
             <div class="articles-list">
                 @foreach($articles as $article)
                     <div class="article-card pretty-container">
