@@ -87,12 +87,16 @@ final readonly class ArticleController extends AdminController
         $article = null;
 
         if ($request->isMethod('post')) {
-            $validated = $request->validate([
-                'title' => ['required', 'string', 'max:512', 'min:10'],
-                'chpu' => ['filled', 'string', 'min:10', 'max:255', 'unique:articles'],
-                'description' => ['required', 'string', 'min: 10', 'max:2048'],
-                'content' => ['required', 'string', 'min:10', 'max:4096'],
-            ]);
+//            try {
+                $validated = $request->validate([
+                    'title' => ['required', 'string', 'max:512', 'min:10'],
+                    'chpu' => ['filled', 'string', 'min:10', 'max:255', 'unique:articles'],
+                    'description' => ['required', 'string', 'min: 10', 'max:2048'],
+                    'content' => ['required', 'string', 'min:10', 'max:20000'],
+                ]);
+//            } catch (\Throwable $exception) {
+//                dd($exception);
+//            }
 
             try {
                 DB::beginTransaction();

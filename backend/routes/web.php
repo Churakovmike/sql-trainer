@@ -20,7 +20,7 @@ Route::get('/tests', [\App\Http\Controllers\v2\TestController::class, 'index'])-
 Route::get('/handbook', [\App\Http\Controllers\v2\HandbookController::class, 'index'])->name('handbook');
 
 //работа с профилем пользователя
-Route::group(['middleware' => ['auth', 'throttle:60,1']], function () {
+Route::group(['middleware' => ['throttle:60,1']], function () {
     Route::get('/profile', [\App\Http\Controllers\v2\ProfileController::class, 'index']);
     Route::any('/profile/subscriptions', [\App\Http\Controllers\v2\ProfileController::class, 'subscriptions']);
     Route::any('/profile/achievements', [\App\Http\Controllers\v2\ProfileController::class, 'achievements']);
