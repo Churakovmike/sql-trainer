@@ -1,6 +1,6 @@
 <?php /** @var \App\Models\Article $article */ ?>
 @php
-    $article = isset($article) && !is_null($article) ? $article : null;
+    $article = (isset($article) && !is_null($article)) ? $article : null;
     $url = $article
      ? \App\Shared\Urls\UrlGenerator::generateAdminUrl("articles/$article->id")
      : \App\Shared\Urls\UrlGenerator::generateAdminUrl("articles/create");

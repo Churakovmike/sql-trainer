@@ -12,5 +12,6 @@
 @import "components/buttons.css";
 @import "components/editor.css";
 @import "components/text-styles.css";
+@import "components/code.css";
 @import "tasks/task-solution.css";
 @import "pages/landings/index.css";

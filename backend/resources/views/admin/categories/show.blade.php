@@ -1,6 +1,6 @@
 <?php /** @var \App\Models\Category $category */ ?>
 @php
-$category = isset($category) && !is_null($category) ? $category : null;
+$category = (isset($category) && !is_null($category)) ? $category : null;
 $url = $category
  ? \App\Shared\Urls\UrlGenerator::generateAdminUrl("categories/$category->id")
  : \App\Shared\Urls\UrlGenerator::generateAdminUrl("categories/create");

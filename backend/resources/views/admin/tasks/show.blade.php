@@ -1,6 +1,6 @@
 <?php /** @var \App\Models\Task $task */ ?>
 @php
-    $task = isset($task) && !is_null($task) ? $task : null;
+    $task = (isset($task) && !is_null($task)) ? $task : null;
     $url = $task
      ? \App\Shared\Urls\UrlGenerator::generateAdminUrl("tasks/$task->id")
      : \App\Shared\Urls\UrlGenerator::generateAdminUrl("tasks/create");

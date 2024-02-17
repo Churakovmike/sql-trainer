@@ -13,6 +13,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Session;
+use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 
 final readonly class ArticleController extends AdminController
 {
@@ -52,16 +54,16 @@ final readonly class ArticleController extends AdminController
 
         $validated = $request->validate([
             'title' => ['required', 'string', 'max:512', 'min:10'],
-            'chpu' => ['filled', 'string', 'min:10', 'max:255', 'unique:articles'],
+//            'chpu' => ['filled', 'string', 'min:10', 'max:255', 'unique:articles'],
             'description' => ['required', 'string', 'min: 10', 'max:2048'],
-            'content' => ['required', 'string', 'min:10', 'max:4096'],
+            'content' => ['required', 'string', 'min:10', 'max:20000'],
         ]);
 
         try {
             DB::beginTransaction();
             $article = new Article();
             $article->title = $validated['title'];
-            $article->chpu = $validated['chpu']; //генерим уникальный чпу
+//            $article->chpu = $validated['chpu']; //генерим уникальный чпу
             $article->description = $validated['description'];
             $article->content = $validated['content'];
             $article->status = ArticleStatuses::DRAFT;
@@ -74,7 +76,7 @@ final readonly class ArticleController extends AdminController
             Session::put(SessionKeys::ERROR_MESSAGE->value, 'Ошибка при обновлении: ' . $exception->getMessage());
         }
 
-        Session::put(SessionKeys::SUCCESS_MESSAGE->value, 'Задание успешно обновлено');
+        Session::put(SessionKeys::SUCCESS_MESSAGE->value, 'Статья успешно обновлена');
 
         return view('admin.articles.show', [
             'article' => $article,
@@ -87,22 +89,18 @@ final readonly class ArticleController extends AdminController
         $article = null;
 
         if ($request->isMethod('post')) {
-//            try {
-                $validated = $request->validate([
-                    'title' => ['required', 'string', 'max:512', 'min:10'],
-                    'chpu' => ['filled', 'string', 'min:10', 'max:255', 'unique:articles'],
-                    'description' => ['required', 'string', 'min: 10', 'max:2048'],
-                    'content' => ['required', 'string', 'min:10', 'max:20000'],
-                ]);
-//            } catch (\Throwable $exception) {
-//                dd($exception);
-//            }
+            $validated = $request->validate([
+                'title' => ['required', 'string', 'max:512', 'min:10'],
+//                'chpu' => ['filled', 'string', 'min:10', 'max:255', 'unique:articles'],
+                'description' => ['required', 'string', 'min: 10', 'max:2048'],
+                'content' => ['required', 'string', 'min:10', 'max:20000'],
+            ]);
 
             try {
                 DB::beginTransaction();
                 $article = new Article();
                 $article->title = $validated['title'];
-                $article->chpu = $validated['chpu']; //генерим уникальный чпу
+                $article->chpu = Str::slug($validated['title']); //генерим уникальный чпу
                 $article->description = $validated['description'];
                 $article->content = $validated['content'];
                 $article->status = ArticleStatuses::DRAFT;
