@@ -24,6 +24,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
  * @property UsersTask $usersTask
  * @property TasksMaterial $tasksMaterial
  * @property Category $category
+ * @property TaskState|null $taskState
  */
 class Task extends Model
 {
@@ -40,5 +41,10 @@ class Task extends Model
     public function category(): BelongsTo
     {
         return $this->belongsTo(Category::class);
+    }
+
+    public function taskState(): HasOne
+    {
+        return $this->hasOne(TaskState::class);
     }
 }

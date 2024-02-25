@@ -79,11 +79,14 @@ class TaskController extends Controller
         $userSolutionCmp = md5(serialize($userSolution));
         $solutionCmp = md5(serialize($solution));
         if (strcmp($userSolutionCmp, $solutionCmp) === 0) {
-            $this->userTasksService->addSuccessfulSolution($userId, $task->id);
+            $this->userTasksService->addSuccessfulSolution($userId, $task);
+            $this->taskService->addCompletion($task);
+
             return response()->json(new TaskSolutionsDiff($userSolution, $solution));
         }
 
-        $this->userTasksService->addTaskSolutionTry($userId, $task->id);
+        $this->userTasksService->addTaskSolutionTry($userId, $task);
+        $this->taskService->addAttempts($task);
 
         return response()->json(new TaskSolutionsDiff($userSolution, $solution), 400);
     }

@@ -2,6 +2,8 @@
 
 namespace App\Services\Users;
 
+use App\Models\Task;
+use App\Models\TaskState;
 use App\Models\UsersTask;
 use App\Repositories\UserTasksRepository;
 
@@ -11,12 +13,12 @@ final readonly class UserTasksService
     {
     }
 
-    public function addSuccessfulSolution(int $userId, int $taskId): void
+    public function addSuccessfulSolution(int $userId, Task $task): void
     {
-        $userTask = $this->repository->getByUserIdAndTaskId($userId, $taskId);
+        $userTask = $this->repository->getByUserIdAndTaskId($userId, $task->id);
 
         if (is_null($userTask)) {
-            $userTask = $this->newUserTask($userId, $taskId);
+            $userTask = $this->newUserTask($userId, $task->id);
         }
 
         $userTask->status = UserTaskStatuses::SUCCESSFUL_SOLUTION;
@@ -24,12 +26,12 @@ final readonly class UserTasksService
         $userTask->save();
     }
 
-    public function addTaskSolutionTry(int $userId, int $taskId): void
+    public function addTaskSolutionTry(int $userId, Task $task): void
     {
-        $userTask = $this->repository->getByUserIdAndTaskId($userId, $taskId);
+        $userTask = $this->repository->getByUserIdAndTaskId($userId, $task->id);
 
         if (is_null($userTask)) {
-            $userTask = $this->newUserTask($userId, $taskId);
+            $userTask = $this->newUserTask($userId, $task->id);
         }
 
         $userTask->attempts++;
