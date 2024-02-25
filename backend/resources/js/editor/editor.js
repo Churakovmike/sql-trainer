@@ -223,6 +223,7 @@ function renderBusinessLogicException(data) {
 }
 
 async function apiRequest(url, method, data) {
+    let csrfToken = document.querySelector('input[name="_token"]').value
     return await fetch(url, {
         method: method,
         mode: "cors",
@@ -231,8 +232,9 @@ async function apiRequest(url, method, data) {
         headers: {
             "Content-Type": "application/json",
             "Accept": "application/json",
+            "X-CSRF-Token": csrfToken
         },
         redirect: "follow",
-        body: JSON.stringify(data)
+        body: JSON.stringify(data),
     })
 }

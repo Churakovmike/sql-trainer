@@ -55,7 +55,7 @@
         <span class="footer-text">SQL-TRAINER 2024</span>
     </div>
 </div>
-
+@csrf
 @vite('resources/js/app.js')
 </body>
 </html>
