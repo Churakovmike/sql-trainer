@@ -17,7 +17,7 @@
                             <div class="author">{{ $article->user->name }}</div>
                             <div class="created_at">{{ $article->updated_at->toDateString() }}</div>
                         </div>
-                        <a href="{{ \App\Shared\Urls\UrlGenerator::generateUrlToArticle($article->id) }}" class="article-card-link">
+                        <a href="{{ \App\Shared\Urls\UrlGenerator::generateUrlToArticle($article->chpu) }}" class="article-card-link">
                         <div class="article-card-title">{{ $article->title }}</div>
                         <div class="article-card-description">{{ $article->description }}</div>
 {{--                        <div class="article-card-content">--}}

@@ -20,9 +20,9 @@ class ArticleController extends Controller
         ]);
     }
 
-    public function view(int $id): Renderable
+    public function view(string $slug): Renderable
     {
-        $article = $this->articleService->getById($id);
+        $article = $this->articleService->getBySlug($slug);
         if (is_null($article)) {
             abort(404);
         }

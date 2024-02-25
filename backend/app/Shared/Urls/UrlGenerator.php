@@ -23,8 +23,8 @@ class UrlGenerator
         return self::TASK_URL . '/' . $id;
     }
 
-    public static function generateUrlToArticle(string $id): string
+    public static function generateUrlToArticle(string $slug): string
     {
-        return self::ARTICLE_URL . '/' . $id;
+        return self::ARTICLE_URL . '/' . $slug;
     }
 }

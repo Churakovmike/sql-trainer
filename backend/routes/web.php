@@ -14,7 +14,7 @@ Route::get('/tasks/{id}', [TaskController::class, 'showTask'])->name('tasks.view
 \Illuminate\Support\Facades\Auth::routes();
 
 Route::get('/articles', [\App\Http\Controllers\v2\ArticleController::class, 'index'])->name('articles.index');
-Route::get('/articles/{id}', [\App\Http\Controllers\v2\ArticleController::class, 'view'])->name('articles.show');
+Route::get('/articles/{chpu}', [\App\Http\Controllers\v2\ArticleController::class, 'view'])->name('articles.show');
 
 Route::get('/tests', [\App\Http\Controllers\v2\TestController::class, 'index'])->name('tests');
 Route::get('/handbook', [\App\Http\Controllers\v2\HandbookController::class, 'index'])->name('handbook');
@@ -73,4 +73,8 @@ Route::group(['prefix' => '/panelofsuperpower/v73', 'middleware' => ['auth', 'ad
     Route::post('/articles/{id}', [\App\Http\Controllers\Admin\ArticleController::class, 'update']);
     Route::get('/articles/{id}/publish', [\App\Http\Controllers\Admin\ArticleController::class, 'publish']);
 
+});
+
+Route::fallback(function () {
+    return response()->view('errors.404', [], 404);
 });

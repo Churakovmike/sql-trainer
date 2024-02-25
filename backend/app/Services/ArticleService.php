@@ -26,6 +26,14 @@ class ArticleService
             ->first();
     }
 
+    public function getBySlug(string $slug): Article|Model|null
+    {
+        return Article::query()
+            ->where('status', ArticleStatuses::PUBLISHED)
+            ->where('chpu', $slug)
+            ->first();
+    }
+
     public function increaseViewsCount(Article $article): void
     {
         $article->views_count++;
