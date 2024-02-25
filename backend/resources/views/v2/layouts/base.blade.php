@@ -42,7 +42,7 @@
 <div class="footer">
     <div class="footer-row">
         <div class="footer-column">
-            <div class="footer-link-container"><a class="footer-links" href="/pages/policy">Политика конфеденциальности</a></div>
+            <div class="footer-link-container"><a class="footer-links" href="/pages/about">О проекте</a></div>
         </div>
         <div class="footer-column">
             <div class="footer-link-container"><a class="footer-links" href="#"></a></div>

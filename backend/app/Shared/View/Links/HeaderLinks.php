@@ -29,12 +29,12 @@ class HeaderLinks
             'route' => 'handbook',
             'label' => 'Справочник',
         ],
-        [
-            'to' => '/',
-            'names' => ['about'],
-            'route' => 'about',
-            'label' => 'О проекте',
-        ],
+//        [
+//            'to' => '/',
+//            'names' => ['about'],
+//            'route' => 'about',
+//            'label' => 'О проекте',
+//        ],
     ];
 
     public static function getHeaderLinks(): array
