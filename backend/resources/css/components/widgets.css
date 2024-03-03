@@ -56,3 +56,14 @@
     margin-top: 5px;
     /*margin-bottom: 5px;*/
 }
+.widget-rating {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+.widget-rating-username {
+    display: flex;
+}
+.widget-rating-result {
+    display: flex;
+}

@@ -47,6 +47,9 @@
         </div>
     </div>
     <div class="side-bar right-sidebar">
+
+        @include('v2.components.user-task-rating')
+
         @for($i = 0; $i <= 5; $i++)
         <div class="widget">
             <div class="widget-title"><h3>Новости проекта</h3></div>
