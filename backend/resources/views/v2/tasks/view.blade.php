@@ -1,6 +1,8 @@
 <?php /** @var \App\Models\Task $task */ ?>
 @extends('v2.layouts.base')
-
+@section('seo-meta')
+    <meta name="description" content="Задание #{{ $task->id }}: {{ $task->name }}">
+@endsection
 @section('content')
     <div class="content">
         <div class="side-bar left-sidebar"></div>

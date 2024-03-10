@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>SQL trainer</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="yandex-verification" content="292938b4d4c205c1" />
     <link rel="canonical" href="/">
+    @yield('seo-meta')
     @vite('resources/css/app.css')
     @yield('css')
 </head>

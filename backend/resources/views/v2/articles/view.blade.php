@@ -1,5 +1,8 @@
 <?php /** @var \App\Models\Article $article */ ?>
 @extends('v2.layouts.base')
+@section('seo-meta')
+    <meta name="description" content="{{ $article->title }}">
+@endsection
 @section('content')
     <div class="content">
         <div class="side-bar left-sidebar"></div>

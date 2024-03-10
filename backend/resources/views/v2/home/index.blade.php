@@ -1,5 +1,9 @@
 @extends('v2.layouts.base')
 
+@section('seo-meta')
+    <meta name="description" content="Бесплатный SQL-тренажер">
+@endsection
+
 @section('content')
     <div class="content">
         <div class="landing-container">

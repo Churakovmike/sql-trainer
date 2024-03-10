@@ -37,4 +37,5 @@
 - /opt/php/8.2/bin/php composer-setup.php
 - /opt/php/8.2/bin/php -r "unlink('composer-setup.php');"
 - /opt/php/8.2/bin/php composer.phar install
-- 
+
+на странице с заданием - структуру БД вставить картиной и не ебать мозг

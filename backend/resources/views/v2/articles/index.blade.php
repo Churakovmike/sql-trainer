@@ -1,5 +1,8 @@
 <?php /** @var \Illuminate\Pagination\LengthAwarePaginator|\App\Models\Article[] $articles */ ?>
 @extends('v2.layouts.base')
+@section('seo-meta')
+    <meta name="description" content="Список статей на тематику SQL">
+@endsection
 @section('content')
     <div class="content">
         <div class="side-bar left-sidebar"></div>
