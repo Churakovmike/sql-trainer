@@ -5,7 +5,7 @@
 @section('opengraph')
     <meta property="og:title" content="SQL-TRAINER - Бесплатный SQL тренажер"/>
     <meta property="og:description" content="Бесплатный SQL тренажер. Обучайся, готовься к собеседованиям, изучай возможности SQL!" />
-{{--    <meta property="og:image" content="" />--}}
+    <meta property="og:image" content="https://sql-trainer.com/image/sql-trainer.jpg" />
     <meta property="og:url" content="https://sql-trainer.com/" />
     <meta property="og:site_name" content="SQL-TRAINER - Бесплатный SQL тренажер" />
     <meta property="og:type" content="website" />
