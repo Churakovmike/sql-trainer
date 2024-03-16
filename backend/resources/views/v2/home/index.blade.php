@@ -9,6 +9,9 @@
     <meta property="og:url" content="https://sql-trainer.com/" />
     <meta property="og:site_name" content="SQL-TRAINER - Бесплатный SQL тренажер" />
     <meta property="og:type" content="website" />
+    <meta property="og:image:alt" content="SQL-TRAINER - Бесплатный SQL тренажер"/>
+    <meta property="og:image:width" content="186"/>
+    <meta property="og:image:height" content="270"/>
     <meta name="twitter:title" content="SQL-TRAINER - Бесплатный SQL тренажер" />
     <meta name="twitter:description" content="Бесплатный SQL тренажер. Обучайся, готовься к собеседованиям, изучай возможности SQL!" />
     <meta name="twitter:image" content="https://sql-trainer.com/image/sql-trainer.jpg" />
