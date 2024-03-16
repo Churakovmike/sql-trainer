@@ -9,6 +9,10 @@
     <meta property="og:url" content="https://sql-trainer.com/" />
     <meta property="og:site_name" content="SQL-TRAINER - Бесплатный SQL тренажер" />
     <meta property="og:type" content="website" />
+    <meta name="twitter:title" content="SQL-TRAINER - Бесплатный SQL тренажер" />
+    <meta name="twitter:description" content="Бесплатный SQL тренажер. Обучайся, готовься к собеседованиям, изучай возможности SQL!" />
+    <meta name="twitter:image" content="https://sql-trainer.com/image/sql-trainer.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
 @endsection
 @section('content')
     <div class="content">
