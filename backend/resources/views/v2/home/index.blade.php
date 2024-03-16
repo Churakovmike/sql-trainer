@@ -1,20 +1,23 @@
 @extends('v2.layouts.base')
-
 @section('seo-meta')
     <meta name="description" content="Бесплатный SQL-тренажер">
 @endsection
-
+@section('opengraph')
+    <meta property="og:title" content="SQL-TRAINER - Бесплатный SQL тренажер"/>
+    <meta property="og:description" content="Бесплатный SQL тренажер. Обучайся, готовься к собеседованиям, изучай возможности SQL!" />
+    <meta property="og:image" content="" />
+    <meta property="og:url" content="https://sql-trainer.com/" />
+    <meta property="og:site_name" content="SQL-TRAINER - Бесплатный SQL тренажер" />
+    <meta property="og:type" content="website" />
+@endsection
 @section('content')
     <div class="content">
         <div class="landing-container">
-
-
             <div class="landing-block">
                 <div class="landing-block-main pretty-container">
                     <div class="landing-main-block-title">
                         <h1>Бесплатный SQL тренажер</h1>
                     </div>
-
                     <div class="landing-block-main-content">
                         <div class="landing-block__main landing-block-to-register-left">
                             <div class="landing-what-learn-q">
@@ -43,8 +46,6 @@
 
                 </div>
             </div>
-
-
             <div class="landing-block block-grey">
                 <div class="landing-block-text ">
                     <div class="landing-block-title middle-h2">
@@ -74,7 +75,6 @@
                     </div>
                 </div>
             </div>
-
             <div class="landing-block">
                 <div class="landing-block-text pretty-container">
                     <div class="landing-block-title middle-h2-in-pretty">
@@ -94,9 +94,6 @@
                     </div>
                 </div>
             </div>
-
-
-
         </div>
     </div>
 @endsection

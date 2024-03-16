@@ -7,8 +7,9 @@
     <meta name="yandex-verification" content="292938b4d4c205c1" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link rel="manifest" href="/site.webmanifest" />
-    <link rel="canonical" href="/">
+    <link rel="canonical" href="https://sql-trainer.com">
     @yield('seo-meta')
+    @yield('opengraph')
     @vite('resources/css/app.css')
     @yield('css')
 </head>
@@ -20,7 +21,7 @@
 <div class="header">
     <div class="header-logo">
         <div class="header-logo-container">
-            <a href="/" class="logo-link menu-link"><img class="logo" src="/image/svg.svg"></a>
+            <a href="/" class="logo-link menu-link"><img class="logo" src="/image/svg.svg" alt="sql-trainer logo" height="20px" width="150px"></a>
         </div>
     </div>
     <div class="header-links">
