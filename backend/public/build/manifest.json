@@ -124,7 +124,7 @@
     "src": "node_modules/monaco-editor/esm/vs/basic-languages/flow9/flow9.js"
   },
   "node_modules/monaco-editor/esm/vs/basic-languages/freemarker2/freemarker2.js": {
-    "file": "assets/freemarker2-21c7b063.js",
+    "file": "assets/freemarker2-034a88ec.js",
     "imports": [
       "resources/js/editor/editor.js",
       "_editorWorker-ffdb0b84.js",
@@ -149,7 +149,7 @@
     "src": "node_modules/monaco-editor/esm/vs/basic-languages/graphql/graphql.js"
   },
   "node_modules/monaco-editor/esm/vs/basic-languages/handlebars/handlebars.js": {
-    "file": "assets/handlebars-e0795327.js",
+    "file": "assets/handlebars-2908f6d4.js",
     "imports": [
       "resources/js/editor/editor.js",
       "_editorWorker-ffdb0b84.js",
@@ -164,7 +164,7 @@
     "src": "node_modules/monaco-editor/esm/vs/basic-languages/hcl/hcl.js"
   },
   "node_modules/monaco-editor/esm/vs/basic-languages/html/html.js": {
-    "file": "assets/html-c670b89a.js",
+    "file": "assets/html-614319b5.js",
     "imports": [
       "resources/js/editor/editor.js",
       "_editorWorker-ffdb0b84.js",
@@ -184,7 +184,7 @@
     "src": "node_modules/monaco-editor/esm/vs/basic-languages/java/java.js"
   },
   "node_modules/monaco-editor/esm/vs/basic-languages/javascript/javascript.js": {
-    "file": "assets/javascript-46bcfda1.js",
+    "file": "assets/javascript-a6536960.js",
     "imports": [
       "node_modules/monaco-editor/esm/vs/basic-languages/typescript/typescript.js",
       "resources/js/editor/editor.js",
@@ -215,7 +215,7 @@
     "src": "node_modules/monaco-editor/esm/vs/basic-languages/lexon/lexon.js"
   },
   "node_modules/monaco-editor/esm/vs/basic-languages/liquid/liquid.js": {
-    "file": "assets/liquid-98691e27.js",
+    "file": "assets/liquid-10e0b9ab.js",
     "imports": [
       "resources/js/editor/editor.js",
       "_editorWorker-ffdb0b84.js",
@@ -240,7 +240,7 @@
     "src": "node_modules/monaco-editor/esm/vs/basic-languages/markdown/markdown.js"
   },
   "node_modules/monaco-editor/esm/vs/basic-languages/mdx/mdx.js": {
-    "file": "assets/mdx-821e822c.js",
+    "file": "assets/mdx-ee52d3bc.js",
     "imports": [
       "resources/js/editor/editor.js",
       "_editorWorker-ffdb0b84.js",
@@ -325,7 +325,7 @@
     "src": "node_modules/monaco-editor/esm/vs/basic-languages/pug/pug.js"
   },
   "node_modules/monaco-editor/esm/vs/basic-languages/python/python.js": {
-    "file": "assets/python-5d74f717.js",
+    "file": "assets/python-39d25d04.js",
     "imports": [
       "resources/js/editor/editor.js",
       "_editorWorker-ffdb0b84.js",
@@ -345,7 +345,7 @@
     "src": "node_modules/monaco-editor/esm/vs/basic-languages/r/r.js"
   },
   "node_modules/monaco-editor/esm/vs/basic-languages/razor/razor.js": {
-    "file": "assets/razor-8ba4689d.js",
+    "file": "assets/razor-ab90217e.js",
     "imports": [
       "resources/js/editor/editor.js",
       "_editorWorker-ffdb0b84.js",
@@ -450,7 +450,7 @@
     "src": "node_modules/monaco-editor/esm/vs/basic-languages/twig/twig.js"
   },
   "node_modules/monaco-editor/esm/vs/basic-languages/typescript/typescript.js": {
-    "file": "assets/typescript-c34ec884.js",
+    "file": "assets/typescript-551d3e7d.js",
     "imports": [
       "resources/js/editor/editor.js",
       "_editorWorker-ffdb0b84.js",
@@ -470,7 +470,7 @@
     "src": "node_modules/monaco-editor/esm/vs/basic-languages/wgsl/wgsl.js"
   },
   "node_modules/monaco-editor/esm/vs/basic-languages/xml/xml.js": {
-    "file": "assets/xml-fde8d9f5.js",
+    "file": "assets/xml-7ec48e1e.js",
     "imports": [
       "resources/js/editor/editor.js",
       "_editorWorker-ffdb0b84.js",
@@ -480,7 +480,7 @@
     "src": "node_modules/monaco-editor/esm/vs/basic-languages/xml/xml.js"
   },
   "node_modules/monaco-editor/esm/vs/basic-languages/yaml/yaml.js": {
-    "file": "assets/yaml-1068e508.js",
+    "file": "assets/yaml-e80f6982.js",
     "imports": [
       "resources/js/editor/editor.js",
       "_editorWorker-ffdb0b84.js",
@@ -490,7 +490,7 @@
     "src": "node_modules/monaco-editor/esm/vs/basic-languages/yaml/yaml.js"
   },
   "node_modules/monaco-editor/esm/vs/language/css/cssMode.js": {
-    "file": "assets/cssMode-aa5bffaa.js",
+    "file": "assets/cssMode-6da3c642.js",
     "imports": [
       "resources/js/editor/editor.js",
       "_editorWorker-ffdb0b84.js",
@@ -500,7 +500,7 @@
     "src": "node_modules/monaco-editor/esm/vs/language/css/cssMode.js"
   },
   "node_modules/monaco-editor/esm/vs/language/html/htmlMode.js": {
-    "file": "assets/htmlMode-51debc08.js",
+    "file": "assets/htmlMode-13080b3d.js",
     "imports": [
       "resources/js/editor/editor.js",
       "_editorWorker-ffdb0b84.js",
@@ -510,7 +510,7 @@
     "src": "node_modules/monaco-editor/esm/vs/language/html/htmlMode.js"
   },
   "node_modules/monaco-editor/esm/vs/language/json/jsonMode.js": {
-    "file": "assets/jsonMode-0e2c88a2.js",
+    "file": "assets/jsonMode-6cb12c0d.js",
     "imports": [
       "resources/js/editor/editor.js",
       "_editorWorker-ffdb0b84.js",
@@ -520,7 +520,7 @@
     "src": "node_modules/monaco-editor/esm/vs/language/json/jsonMode.js"
   },
   "node_modules/monaco-editor/esm/vs/language/typescript/tsMode.js": {
-    "file": "assets/tsMode-fc9e506e.js",
+    "file": "assets/tsMode-a6025883.js",
     "imports": [
       "resources/js/editor/editor.js",
       "_editorWorker-ffdb0b84.js",
@@ -661,7 +661,7 @@
       "node_modules/monaco-editor/esm/vs/language/json/jsonMode.js",
       "node_modules/monaco-editor/esm/vs/language/typescript/tsMode.js"
     ],
-    "file": "assets/editor-aa583b5e.js",
+    "file": "assets/editor-9da5e8cd.js",
     "imports": [
       "_editorWorker-ffdb0b84.js",
       "_preload-helper-f61836a9.js"

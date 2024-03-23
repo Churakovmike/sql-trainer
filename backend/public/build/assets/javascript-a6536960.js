@@ -1,4 +1,4 @@
-import{conf as t,language as e}from"./typescript-c34ec884.js";import"./editor-aa583b5e.js";import"./editorWorker-ffdb0b84.js";import"./preload-helper-f61836a9.js";/*!-----------------------------------------------------------------------------
+import{conf as t,language as e}from"./typescript-551d3e7d.js";import"./editor-9da5e8cd.js";import"./editorWorker-ffdb0b84.js";import"./preload-helper-f61836a9.js";/*!-----------------------------------------------------------------------------
  * Copyright (c) Microsoft Corporation. All rights reserved.
  * Version: 0.45.0(5e5af013f8d295555a7210df0d5f2cea0bf5dd56)
  * Released under the MIT license

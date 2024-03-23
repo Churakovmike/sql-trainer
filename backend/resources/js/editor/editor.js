@@ -54,6 +54,31 @@ function createDependencyProposals(range) {
             insertText: 'count()',
             range: range
         },
+        {
+            label: 'and',
+            insertText: 'and',
+            range: range
+        },
+        {
+            label: 'or',
+            insertText: 'or',
+            range: range
+        },
+        {
+            label: 'is null',
+            insertText: 'is null',
+            range: range
+        },
+        {
+            label: 'not null',
+            insertText: 'not null',
+            range: range
+        },
+        {
+            label: 'distinct',
+            insertText: 'distinct()',
+            range: range
+        }
     ];
 }
 
@@ -79,8 +104,20 @@ monaco.languages.registerCompletionItemProvider("sql", {
             startColumn: word.startColumn,
             endColumn: word.endColumn,
         };
+
+        let taskAutocompletion = [];
+
+        window.taskAutocompletion.forEach((item) => {
+            let newCompletion = {
+                label: item,
+                insertText: item,
+                range: range
+            };
+            taskAutocompletion.push(newCompletion)
+        });
+
         return {
-            suggestions: createDependencyProposals(range),
+            suggestions: createDependencyProposals(range).concat(taskAutocompletion),
         };
     },
 });

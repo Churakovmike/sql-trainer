@@ -47,6 +47,9 @@
                 <div>
                     @include('v2.tasks._partials.solution-table-test')
                 </div>
+                <script>
+                    window.taskAutocompletion = ['products', 'clients', 'id', 'name', 'product_id', 'client_id'];
+                </script>
 
             </div>
         </div>
