@@ -5,15 +5,14 @@ namespace App\Services\Tasks;
 enum TaskComplexity: int
 {
     // уровень простых выборок без агрегирующий операций, только select () where ()/count
-    case NOVICE = 0;
+    case NOVICE = 1;
     // уровень выборок с агрегирующими функциями, без сложных джойнов и подзапросов
-    case MEDIUM = 1;
+    case MEDIUM = 2;
     // уровень сложных выборок с агрегатами, union, join, подзапросами, перекрестными запросами
-    case HARD = 2;
+    case HARD = 3;
     // самые сложные заданию сюда
-    case EXTRA_HARD = 3;
+    case EXTRA_HARD = 4;
 
     // уровень заданий не поддающихся классификации по шкале [вырезано] и тем самым вызывающих [вырезано]
-    case ULTRA_VIOLENCE_AND_YOU_WILL_CRY = 4;
-    case NIGHTMARE = 5;
+    case ULTRA_VIOLENCE_AND_YOU_WILL_CRY = 5;
 }

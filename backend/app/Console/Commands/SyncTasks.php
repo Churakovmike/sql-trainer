@@ -19,6 +19,7 @@ class SyncTasks extends Command
 
     private function sync(): void
     {
+        $this->validateTasks();
         $bar = $this->output->createProgressBar(count(config('tasks.base-tasks')));
         $bar->start();
         foreach (config('tasks.base-tasks') as $task) {
@@ -32,6 +33,7 @@ class SyncTasks extends Command
                 $this->error($exception);
             }
         }
+        $this->info("\nsync completed");
         $bar->finish();
     }
 
@@ -84,5 +86,22 @@ class SyncTasks extends Command
         return Task::query()
             ->where('uniqId', $uniqId)
             ->first();
+    }
+
+    private function validateTasks(): void
+    {
+        $tasks = config('tasks.base-tasks');
+
+        //проверяем уникальные uniqId задания чтобы одним заданием не перетереть другое по контенту и решению
+        $uniqIds = array_column($tasks, 'uniqId');
+        $replicants = array_diff_assoc($uniqIds, array_unique($uniqIds));
+        if (count($replicants) > 0) {
+            foreach ($replicants as $replicant) {
+                $this->error('найден дубль uniqId при синке задания ' . $replicant);
+            }
+
+            throw new \Exception('синк заданий приостановлен');
+        }
+        $this->info('дубликатов uniqId среди заданий не нашли!');
     }
 }
