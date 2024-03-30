@@ -19,6 +19,9 @@ Route::get('/articles/{chpu}', [\App\Http\Controllers\v2\ArticleController::clas
 Route::get('/tests', [\App\Http\Controllers\v2\TestController::class, 'index'])->name('tests');
 Route::get('/handbook', [\App\Http\Controllers\v2\HandbookController::class, 'index'])->name('handbook');
 
+Route::get('/feedback', [\App\Http\Controllers\v2\FeedbackController::class, 'index'])->name('feedback.index');
+Route::post('/feedback', [\App\Http\Controllers\v2\FeedbackController::class, 'store'])->name('feedback.store');
+
 //работа с профилем пользователя
 Route::group(['middleware' => ['throttle:60,1']], function () {
     Route::get('/profile', [\App\Http\Controllers\v2\ProfileController::class, 'index']);
@@ -73,6 +76,8 @@ Route::group(['prefix' => '/panelofsuperpower/v73', 'middleware' => ['auth', 'ad
     Route::post('/articles/{id}', [\App\Http\Controllers\Admin\ArticleController::class, 'update']);
     Route::get('/articles/{id}/publish', [\App\Http\Controllers\Admin\ArticleController::class, 'publish']);
 
+    Route::get('/feedback', [\App\Http\Controllers\Admin\FeedbackController::class, 'index']);
+    Route::get('/feedback/{id}', [\App\Http\Controllers\Admin\FeedbackController::class, 'show']);
 });
 
 Route::fallback(function () {

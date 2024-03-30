@@ -42,9 +42,11 @@
     align-items: center;
     height: 100%;
     font-size: 1.2em;
-    padding: 5px;
-    color: grey;
+    padding: 0 10px;
+    color: #737070;
     text-decoration: underline;
+    background-color: #F7F7F7;
+    border-radius: 15px;
 }
 .task-card-category-link {
     display: flex;

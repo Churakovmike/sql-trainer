@@ -296,6 +296,31 @@ ul > li {
 .input:active {
     border-radius: 10px;
 }
+.textarea {
+    width: 90%;
+    /*height: 30px;*/
+
+    border: none;
+    border-radius: 2pt;
+    box-shadow: 0 0 0 1pt grey;
+    outline-color: transparent;
+    transition: .1s;
+    font-size: 0.8em;
+    margin-top: 5px;
+}
+.textarea:focus {
+    border: none;
+    border-radius: 2pt;
+    outline-color: transparent;
+    transition: .1s;
+    box-shadow: 0 0 3pt 2pt cornflowerblue;
+}
+.textarea:active {
+    border-radius: 10px;
+}
+.fullsize-form-elem {
+    width: 100% !important;
+}
 .form-check-input {
     width: 20px;
     height: 20px;

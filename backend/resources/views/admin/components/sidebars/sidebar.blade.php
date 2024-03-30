@@ -57,6 +57,10 @@
                 </ul>
             </li>
             <li>
+                <a href="{{ \App\Shared\Urls\UrlGenerator::generateAdminUrl('feedback') }}" class="nav-link px-0 align-middle">
+                    <i class="fs-4 bi-table"></i> <span class="ms-1 d-none d-sm-inline text-white">Отзывы</span></a>
+            </li>
+            <li>
                 <a href="#" class="nav-link px-0 align-middle">
                     <i class="fs-4 bi-table"></i> <span class="ms-1 d-none d-sm-inline text-white">Orders</span></a>
             </li>
