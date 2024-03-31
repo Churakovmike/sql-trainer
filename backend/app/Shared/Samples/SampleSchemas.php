@@ -5,6 +5,7 @@ namespace App\Shared\Samples;
 enum SampleSchemas: string
 {
     case TEST_SCHEMA = 'testsamples';
+    case HOSPITAL_SCHEMA = 'hospital';
 
     public static function presentForSelect(): array
     {
