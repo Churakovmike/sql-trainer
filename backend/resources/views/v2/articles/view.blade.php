@@ -33,6 +33,7 @@
         </div>
         <div class="side-bar right-sidebar">
             @include('v2.components.article-preview', ['currentArticle' => $article])
+            @include('v2.components.goto-feedback')
         </div>
     </div>
 @endsection

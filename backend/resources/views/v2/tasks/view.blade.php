@@ -57,6 +57,7 @@
         <div class="side-bar right-sidebar">
             @include('v2.components.user-task-rating')
             @include('v2.components.article-preview')
+            @include('v2.components.goto-feedback')
         </div>
     </div>
 @auth()
