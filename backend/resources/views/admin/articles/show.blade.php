@@ -60,6 +60,7 @@
                 'attributes' => 'novalidate',
             ])
 
+            @csrf
             <hr>
 
             <button type="submit" class="btn btn-primary">@if($article)

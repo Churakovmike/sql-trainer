@@ -52,6 +52,8 @@
                 ],
             ])
 
+            @csrf
+
             <button type="submit" class="btn btn-primary">@if($user)
                     Обновить
                 @else

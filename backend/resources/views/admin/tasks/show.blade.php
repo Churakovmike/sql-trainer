@@ -108,6 +108,8 @@
                 'options' => \App\Shared\Samples\SampleSchemas::presentForSelect(),
             ])
 
+            @csrf
+
             <button type="submit" class="btn btn-primary">@if($task)
                     Обновить
                 @else

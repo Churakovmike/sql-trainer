@@ -39,6 +39,8 @@
                 'value' => $feedback->user_id,
             ])
 
+            @csrf
+
         </form>
     </div>
 

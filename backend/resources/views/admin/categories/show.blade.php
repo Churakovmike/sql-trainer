@@ -29,6 +29,8 @@ $url = $category
             'value' => $category ? $category->uniqId : $postData['uniqId'] ?? '',
         ])
 
+        @csrf
+
 
             <button type="submit" class="btn btn-primary">@if($category) Обновить @else Создать @endif</button>
         </form>
