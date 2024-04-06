@@ -7,4 +7,8 @@ return [
         'name' => 'Задания на базовые SQL запросы',
         'uniqId' => BaseCategories::CATEGORY_NOVICE_EXERCISE,
     ],
+    BaseCategories::HOSPITAL->value => [
+        'name' => 'Госпиталь',
+        'uniqId' => BaseCategories::HOSPITAL,
+    ],
 ];

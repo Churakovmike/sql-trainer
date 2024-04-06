@@ -68,3 +68,16 @@
 .widget-rating-result {
     display: flex;
 }
+.table-material, .tr-material, .td-material {
+    border: 1px solid black;
+    border-collapse: collapse;
+    /*text-align: left;*/
+}
+.table-material {
+    overflow-x:auto;
+    text-align: center;
+    width: 100%;
+}
+.material-table-name {
+    margin-bottom: 5px;
+}

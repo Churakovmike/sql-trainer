@@ -5,7 +5,19 @@
 @endsection
 @section('content')
     <div class="content">
-        <div class="side-bar left-sidebar"></div>
+        <div class="side-bar left-sidebar">
+            <div class="widget">
+                <div class="widget-title"><h3>Структура таблиц для задания</h3></div>
+                <div class="widget-content-delimiter"></div>
+                <div class="widget-content">
+                    <div class="widget-content-item">
+                        {!! $task->tasksMaterial->content !!}
+                    </div>
+                </div>
+                <div class="widget-footer">
+                </div>
+            </div>
+        </div>
 
         <div class="main-container">
             <div class="breadcrumbs">

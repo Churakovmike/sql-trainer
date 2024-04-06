@@ -217,6 +217,8 @@ h3 {
 .side-bar.left-sidebar {
     /*flex-grow: 1;*/
     flex-basis: 20%;
+    /*margin-left: 5%;*/
+    align-items: center;
 }
 .side-bar.right-sidebar {
     flex-grow: 0;

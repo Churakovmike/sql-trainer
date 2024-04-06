@@ -6,8 +6,7 @@ use App\Shared\Samples\SampleSchemas;
 use App\Shared\Categories\BaseCategories;
 
 $tableTaskDescription = <<< END
-<p>Структура таблиц для задания</p>
-<p>Таблица <b>products</b></p>
+<p class="material-table-name">Таблица <b>products</b></p>
 <table class="table-material">
 <tr class="tr-material">
 <td class="td-material">id</td>
@@ -15,8 +14,7 @@ $tableTaskDescription = <<< END
 <td class="td-material">price</td>
 </tr>
 </table>
-<br/>
-<p>Таблица <b>clients</b></p>
+<p class="material-table-name">Таблица <b>clients</b></p>
 <table class="table-material">
 <tr class="tr-material">
 <td class="td-material">id</td>
@@ -25,8 +23,7 @@ $tableTaskDescription = <<< END
 <td class="td-material">age</td>
 </tr>
 </table>
-<br/>
-<p>Таблица <b>client_products</b></p>
+<p class="material-table-name">Таблица <b>client_products</b></p>
 <table class="table-material">
 <tr class="tr-material">
 <td class="td-material">id</td>

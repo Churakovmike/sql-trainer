@@ -20,19 +20,22 @@ class SyncTasks extends Command
     private function sync(): void
     {
         $this->validateTasks();
-        $bar = $this->output->createProgressBar(count(config('tasks.base-tasks')));
+        $bar = $this->output->createProgressBar(count(config('tasks.base-tasks') + config('tasks.hospital-tasks')));
         $bar->start();
-        foreach (config('tasks.base-tasks') as $task) {
-            try {
-                DB::beginTransaction();
-                $this->syncTask($task);
-                $bar->advance();
-                DB::commit();
-            } catch (\Throwable $exception) {
-                DB::rollBack();
-                $this->error($exception);
+        foreach ($this->getTasksConfig() as $taskConfig) {
+            foreach (config($taskConfig) as $task) {
+                try {
+                    DB::beginTransaction();
+                    $this->syncTask($task);
+                    $bar->advance();
+                    DB::commit();
+                } catch (\Throwable $exception) {
+                    DB::rollBack();
+                    $this->error($exception);
+                }
             }
         }
+
         $this->info("\nsync completed");
         $bar->finish();
     }
@@ -103,5 +106,13 @@ class SyncTasks extends Command
             throw new \Exception('синк заданий приостановлен');
         }
         $this->info('дубликатов uniqId среди заданий не нашли!');
+    }
+
+    private function getTasksConfig(): array
+    {
+        return [
+            'tasks.base-tasks',
+            'tasks.hospital-tasks',
+        ];
     }
 }
