@@ -61,7 +61,6 @@ final readonly class ArticleController extends AdminController
 
         try {
             DB::beginTransaction();
-            $article = new Article();
             $article->title = $validated['title'];
 //            $article->chpu = $validated['chpu']; //генерим уникальный чпу
             $article->description = $validated['description'];
