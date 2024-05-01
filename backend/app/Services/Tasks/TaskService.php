@@ -17,6 +17,7 @@ class TaskService
         $query = Task::query()
             ->with([
                 'taskState',
+                'category',
             ])
             ->orderBy('tasks.id', 'DESC');
 

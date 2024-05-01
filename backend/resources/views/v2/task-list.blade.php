@@ -37,7 +37,7 @@
                             @endif
                         @endfor
                     </div>
-                    <div class="task-card-category">Задачи с собеседований</div>
+                    <div class="task-card-category">{{ $task->category->name }}</div>
                     <div class="task-card-stats">Пользователей решило: {{ $task->taskState ? $task->taskState->completion_count : 0 }}</div>
                 </div>
             </a>

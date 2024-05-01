@@ -530,7 +530,7 @@
     "src": "node_modules/monaco-editor/esm/vs/language/typescript/tsMode.js"
   },
   "resources/css/app.css": {
-    "file": "assets/app-db07efe6.css",
+    "file": "assets/app-2b363cec.css",
     "isEntry": true,
     "src": "resources/css/app.css"
   },
