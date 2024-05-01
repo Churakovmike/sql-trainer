@@ -20,11 +20,11 @@ class UrlGenerator
 
     public static function generateUrlToTask(string $id): string
     {
-        return self::TASK_URL . '/' . $id;
+        return '/' . self::TASK_URL . '/' . $id;
     }
 
     public static function generateUrlToArticle(string $slug): string
     {
-        return self::ARTICLE_URL . '/' . $slug;
+        return '/' . self::ARTICLE_URL . '/' . $slug;
     }
 }

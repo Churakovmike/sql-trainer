@@ -25,7 +25,7 @@
                         </div>
                     </div>
                     <div class="article-card-content-stat">
-                        <div class="article-views">SVG {{ $article->views_count }}</div>
+                        <div class="article-views">&#x1f441; {{ $article->views_count }}</div>
                     </div>
                     <div class="article-card-footer"></div>
                 </div>
